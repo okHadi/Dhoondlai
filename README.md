@@ -1,9 +1,28 @@
 # Dhoondlai
 
-New monorepo foundation for the public Dhoondlai platform. This iteration is
-deliberately a runnable boilerplate, not a product UI implementation.
+Dhoondlai helps people compare PC part prices and availability across vendors
+in Pakistan. It collects product data from vendor websites, keeps it fresh,
+and presents the results in one searchable platform.
 
-## Local start
+## Architecture
+
+```mermaid
+flowchart LR
+  V[Visitors] --> W[Next.js web]
+  A[React admin] --> API[Hono API]
+  W --> API
+  S[AWS Lambda scrapers] --> DB[(Neon Postgres)]
+  API --> DB
+```
+
+- `apps/web` — Next.js with OpenNext on Cloudflare Workers; public SEO surface.
+- `apps/admin` — React/Vite operational dashboard on Cloudflare static assets.
+- `apps/api` — Hono CRUD API on Cloudflare Workers.
+- `services/scrapers` — Python 3.12 Lambda functions, one function per vendor.
+- `database` — Postgres migrations, product data, scraper runs, and freshness.
+- `packages/contracts` — Shared request and response schemas.
+
+## Run locally
 
 ```bash
 pnpm install
@@ -12,43 +31,29 @@ pnpm scraper:example
 pnpm dev
 ```
 
-The local Postgres container is exposed on `localhost:5434`. The first boot
-uses the generated `database/schema.sql` snapshot; `pnpm db:migrate` applies
-ordered migration files to an existing volume. The Worker API
-uses its in-memory repository unless `DATABASE_MODE=neon` and a compatible
-`DATABASE_URL` are supplied. This keeps local Worker execution reliable while
-leaving the Neon integration explicit for deployment.
+- Web: `http://localhost:3100`
+- Admin: `http://localhost:3101`
+- API: `http://localhost:4100`
+- Local Postgres: `localhost:5434`
 
-When the schema changes, add an ordered file under `database/migrations/`, run
-`pnpm db:schema:generate`, then use `pnpm db:migrate` against an existing local
-volume.
+The local Worker API uses an in-memory repository by default. Set
+`DATABASE_MODE=neon` and `DATABASE_URL` when you want to use Neon.
 
-The production Worker fails closed unless `DATABASE_MODE=neon` and the
-`DATABASE_URL` secret are both configured; it never silently falls back to the
-in-memory repository in production.
+## Useful commands
 
-For source-only validation, run `pnpm check:compose`, `pnpm scraper:example`,
-`pnpm scraper:artifact`, `pnpm typecheck`, `pnpm lint`, and `pnpm build`.
-`pnpm check:workers` runs the OpenNext transformation and all three Wrangler
-dry-runs without deploying.
+- `pnpm typecheck` — TypeScript and Python checks.
+- `pnpm lint` — Workspace lint checks.
+- `pnpm build` — Build web, admin, API, and scraper artifacts.
+- `pnpm check:workers` — OpenNext build and Cloudflare dry-runs.
+- `pnpm scraper:artifact` — Package and invoke a Lambda artifact locally.
+- `pnpm db:migrate` — Apply migrations to an existing local Postgres volume.
 
-## Surfaces
+## Data freshness
 
-| Surface             | Runtime            | Local port | Deployment boundary                         |
-| ------------------- | ------------------ | ---------: | ------------------------------------------- |
-| `apps/web`          | Next.js + OpenNext |       3100 | Cloudflare Worker (Free)                    |
-| `apps/admin`        | React + Vite       |       3101 | Cloudflare static assets (Free)             |
-| `apps/api`          | Hono               |       4100 | Cloudflare Worker (Free)                    |
-| `services/scrapers` | Python 3.12        |          — | Individual AWS Lambda functions via OSLS v4 |
+- Each vendor has an independent scraper status and run history.
+- Public product data is shown only while the vendor has a successful run
+  within its freshness window, currently seven days.
+- Check scraper health at `GET /v1/scrapers/status`.
 
-The individual scraper contract is intentionally small: a handler returns a
-run status, vendor key, timestamps, item counts, and bounded errors. Vendor
-modules can later add their own selectors and fixtures without sharing failure
-state.
-
-## Deferred by design
-
-Product page UI, admin workflows, scraper vendor implementations, production
-Neon provisioning, AWS deployment, authentication for protected admin writes,
-GA4/Search Console property setup, Axiom credentials, and Clarity consent are
-not part of this boilerplate pass.
+Scrapers are added independently so a broken vendor does not stop the rest of
+the platform.
