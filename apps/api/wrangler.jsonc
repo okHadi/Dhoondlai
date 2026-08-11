@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dhoondlai-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "ENVIRONMENT": "local",
+    "DATABASE_MODE": "memory",
+  },
+  "env": {
+    "preview": {
+      "name": "dhoondlai-api-preview",
+      "vars": { "ENVIRONMENT": "preview", "DATABASE_MODE": "memory" },
+    },
+    "production": {
+      "name": "dhoondlai-api-production",
+      "vars": { "ENVIRONMENT": "production", "DATABASE_MODE": "neon" },
+    },
+  },
+}

@@ -1,0 +1,33 @@
+service: dhoondlai-scrapers
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: python3.12
+  region: ${env:AWS_REGION, 'us-east-1'}
+  stage: ${opt:stage, 'dev'}
+  timeout: 900
+  memorySize: 256
+  architecture: arm64
+
+package:
+  individually: true
+  patterns:
+    - "!**"
+    - "!**/__pycache__/**"
+    - "!**/*.py[cod]"
+
+functions:
+  example:
+    handler: src.scrapers.example.handler.run
+    description: Dhoondlai example fixture-compatible scraper
+    package:
+      patterns:
+        - src/scraper_core/**
+        - src/scrapers/example/**
+        - src/__init__.py
+        - "!**/__pycache__/**"
+        - "!**/*.py[cod]"
+
+# Keep scheduling disabled until a vendor is approved and an AWS role is
+# provisioned. GitHub/AWS deployment is intentionally not performed here.

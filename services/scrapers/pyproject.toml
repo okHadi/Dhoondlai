@@ -1,0 +1,6 @@
+[project]
+name = "dhoondlai-scrapers"
+version = "0.1.0"
+description = "Independent Dhoondlai vendor scraper handlers"
+requires-python = "==3.12.*"
+dependencies = []

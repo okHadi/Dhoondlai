@@ -1,0 +1,26 @@
+{
+  "name": "@dhoondlai/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "dev": "wrangler dev --local --port 4100",
+    "deploy": "wrangler deploy",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@dhoondlai/contracts": "workspace:*",
+    "@dhoondlai/product-config": "workspace:*",
+    "@neondatabase/serverless": "1.0.2",
+    "hono": "4.7.11",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260702.1",
+    "@dhoondlai/typescript-config": "workspace:*",
+    "typescript": "5.9.3",
+    "wrangler": "4.107.1"
+  }
+}

@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5434:5432"
+    environment:
+      POSTGRES_DB: dhoondlai
+      POSTGRES_USER: dhoondlai
+      POSTGRES_PASSWORD: dhoondlai-local-only
+    volumes:
+      - dhoondlai-postgres:/var/lib/postgresql/data
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ../database/migrations:/dhoondlai-migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dhoondlai -d dhoondlai"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  scraper-smoke:
+    profiles: ["scraper"]
+    build:
+      context: ../services/scrapers
+    environment:
+      PYTHONPATH: /app/src
+    command:
+      ["python", "-m", "scraper_runner", "--vendor", "example", "--dry-run"]
+
+volumes:
+  dhoondlai-postgres:

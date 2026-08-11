@@ -1,0 +1,51 @@
+{
+  "name": "dhoondlai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22.18.0 <25.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "check:compose": "docker compose -f local/compose.yml config",
+    "check:workers": "pnpm --filter @dhoondlai/web exec opennextjs-cloudflare build && pnpm --filter @dhoondlai/admin build && pnpm --filter @dhoondlai/web exec wrangler deploy --dry-run --env preview && pnpm --filter @dhoondlai/admin exec wrangler deploy --dry-run --env preview && pnpm --filter @dhoondlai/api exec wrangler deploy --dry-run --env preview",
+    "db:down": "docker compose -f local/compose.yml down",
+    "db:migrate": "bash database/migrate-local.sh",
+    "db:schema:generate": "bash database/generate-schema.sh",
+    "db:up": "docker compose -f local/compose.yml up -d --wait postgres",
+    "dev": "concurrently --kill-others-on-fail --names api,web,admin --prefix-colors cyan,magenta,yellow \"pnpm --filter @dhoondlai/api dev\" \"pnpm --filter @dhoondlai/web dev\" \"pnpm --filter @dhoondlai/admin dev\"",
+    "dev:admin": "pnpm --filter @dhoondlai/admin dev",
+    "dev:api": "pnpm --filter @dhoondlai/api dev",
+    "dev:web": "pnpm --filter @dhoondlai/web dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "turbo run lint",
+    "local": "pnpm local:services && pnpm dev",
+    "local:down": "docker compose -f local/compose.yml down",
+    "local:logs": "docker compose -f local/compose.yml logs --follow",
+    "local:services": "docker compose -f local/compose.yml up -d --wait postgres && pnpm db:migrate",
+    "local:smoke": "pnpm --filter @dhoondlai/scrapers smoke",
+    "scraper:example": "pnpm --filter @dhoondlai/scrapers smoke",
+    "scraper:artifact": "pnpm --filter @dhoondlai/scrapers smoke:artifact",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@types/node": "24.10.1",
+    "concurrently": "9.2.1",
+    "eslint": "9.39.2",
+    "prettier": "3.8.1",
+    "turbo": "2.7.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "workerd"
+    ]
+  }
+}

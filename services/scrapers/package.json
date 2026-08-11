@@ -1,0 +1,19 @@
+{
+  "name": "@dhoondlai/scrapers",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "bash scripts/package.sh",
+    "lint": "PYTHONPATH=src python3 -m compileall -q src",
+    "osls:print": "osls print",
+    "package": "bash scripts/package.sh",
+    "smoke": "PYTHONPATH=src python3 -m scraper_runner --vendor example --dry-run",
+    "smoke:artifact": "bash scripts/smoke_artifact.sh",
+    "smoke:docker": "docker build -t dhoondlai-scrapers:local . && docker run --rm dhoondlai-scrapers:local python -m scraper_runner --vendor example --dry-run",
+    "typecheck": "PYTHONPATH=src python3 -m compileall -q src"
+  },
+  "devDependencies": {
+    "osls": "4.0.0",
+    "serverless": "npm:osls@4.0.0"
+  }
+}

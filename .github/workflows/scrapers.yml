@@ -1,0 +1,52 @@
+name: Scraper checks
+
+on:
+  pull_request:
+    paths:
+      - "services/scrapers/**"
+      - ".github/workflows/scrapers.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/scrapers/**"
+      - ".github/workflows/scrapers.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/scrapers
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run no-network fixture smoke
+        run: PYTHONPATH=src python -m scraper_runner --vendor example --dry-run
+
+  osls-dry-run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/scrapers
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install OSLS only
+        run: pnpm install --filter @dhoondlai/scrapers... --no-frozen-lockfile
+        working-directory: .
+      - name: Render deployment plan without credentials
+        run: pnpm osls:print
+      - name: Import generated artifact without credentials
+        run: pnpm smoke:artifact

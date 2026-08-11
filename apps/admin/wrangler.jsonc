@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "dhoondlai-admin",
+  "compatibility_date": "2026-07-24",
+  "workers_dev": true,
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application",
+  },
+  "env": {
+    "preview": { "name": "dhoondlai-admin-preview" },
+    "production": { "name": "dhoondlai-admin-production" },
+  },
+}

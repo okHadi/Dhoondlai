@@ -1,0 +1,2 @@
+# Keep the scaffold standard-library-only. Add pinned parser dependencies per
+# vendor when a real source is approved, then build Linux wheels in Docker.

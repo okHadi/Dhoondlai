@@ -1,0 +1,9 @@
+[
+  {
+    "key": "example",
+    "displayName": "Example vendor",
+    "lambdaFunction": "dhoondlai-scrapers-dev-example",
+    "enabled": false,
+    "staleAfterDays": 7
+  }
+]
