@@ -1,0 +1,4788 @@
+{
+  "version": "2.17",
+  "children": [
+    {
+      "type": "frame",
+      "id": "gATOj",
+      "x": 0,
+      "y": 0,
+      "name": "Dhoondlai Home",
+      "clip": true,
+      "width": 1280,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WH1hH",
+          "name": "Header",
+          "width": "fill_container",
+          "height": 64,
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "padding": [
+            0,
+            48
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "o9IJO",
+              "name": "Header Left",
+              "gap": 40,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "OfWHl",
+                  "name": "Brand Mark",
+                  "width": 22,
+                  "height": 22,
+                  "fill": "$accent",
+                  "cornerRadius": 4,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Amls8",
+                      "x": 5,
+                      "y": 5,
+                      "name": "Brand Mark Icon",
+                      "width": 12,
+                      "height": 12,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "KGien",
+                  "name": "Brand",
+                  "fill": "$ink",
+                  "content": "Dhoondlai",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 19,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "UFUOp",
+                  "name": "Header Nav",
+                  "gap": 24,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HFOvT",
+                      "name": "Browse parts Nav",
+                      "fill": "$ink",
+                      "content": "Browse parts",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CAPzw",
+                      "name": "Vendors Nav",
+                      "fill": "$text-secondary",
+                      "content": "Vendors",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13
+                    },
+                    {
+                      "type": "text",
+                      "id": "ji0nX",
+                      "name": "Request a vendor Nav",
+                      "fill": "$text-secondary",
+                      "content": "Request a vendor",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ancYN",
+          "name": "Search Hero",
+          "width": "fill_container",
+          "fill": "$bg",
+          "gap": 40,
+          "padding": [
+            64,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "KOVrY",
+              "name": "Search Column",
+              "width": 500,
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fl4Xe",
+                  "name": "Headline",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Find the best prices on PC parts",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-heading",
+                  "fontSize": 38,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "text",
+                  "id": "i3XzDm",
+                  "name": "Sub",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Live prices, stock, and warranty from every major PC vendor in Pakistan.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "bjiV2",
+                  "name": "Search Row",
+                  "width": "fill_container",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "U20LN2",
+                      "name": "Search Field",
+                      "width": "fill_container",
+                      "height": 54,
+                      "fill": "$surface",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "RB29F",
+                          "name": "Search Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "VfXRZ",
+                          "name": "Search Placeholder",
+                          "fill": "$text-muted",
+                          "content": "Search GPUs, CPUs, RAM, storage…",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dtlvK",
+                      "name": "Search Button",
+                      "height": 54,
+                      "fill": "$accent",
+                      "cornerRadius": 4,
+                      "padding": [
+                        0,
+                        26
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "fdir3",
+                          "name": "Search Button Label",
+                          "fill": "#FFFFFF",
+                          "content": "Search",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "v7eLEZ",
+              "name": "Category Column",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qixPi",
+                  "name": "Categories Head",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Poau4",
+                      "name": "Categories Label",
+                      "fill": "$ink",
+                      "content": "Browse by category",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XGFnW",
+                      "name": "All Parts Link",
+                      "fill": "$accent",
+                      "content": "All parts  →",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xReMo",
+                  "name": "Category List",
+                  "clip": true,
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 4,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V2oFNK",
+                      "name": "Graphics cards Row",
+                      "width": "fill_container",
+                      "height": 44,
+                      "stroke": "#F0F0F0",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "iKcWh",
+                          "name": "Graphics cards Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "cpu",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "eR3fx",
+                          "name": "Graphics cards Label",
+                          "fill": "$ink",
+                          "content": "Graphics cards",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Z2dS9",
+                          "name": "Graphics cards Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "hnfJo",
+                          "name": "Graphics cards Count",
+                          "fill": "$text-muted",
+                          "content": "2,480",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "b65KM3",
+                          "name": "Graphics cards Chevron",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g7O5Kz",
+                      "name": "Processors Row",
+                      "width": "fill_container",
+                      "height": 44,
+                      "stroke": "#F0F0F0",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "mWUdN",
+                          "name": "Processors Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "microchip",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "dgGxv",
+                          "name": "Processors Label",
+                          "fill": "$ink",
+                          "content": "Processors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "auxFA",
+                          "name": "Processors Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "cMY3x",
+                          "name": "Processors Count",
+                          "fill": "$text-muted",
+                          "content": "1,930",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Ik82W",
+                          "name": "Processors Chevron",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "StQA6",
+                      "name": "Memory Row",
+                      "width": "fill_container",
+                      "height": 44,
+                      "stroke": "#F0F0F0",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "sCbcs",
+                          "name": "Memory Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "memory-stick",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "zLuHg",
+                          "name": "Memory Label",
+                          "fill": "$ink",
+                          "content": "Memory",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dW43K",
+                          "name": "Memory Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "birKo",
+                          "name": "Memory Count",
+                          "fill": "$text-muted",
+                          "content": "1,210",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "b3dsP",
+                          "name": "Memory Chevron",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uzvJf",
+                      "name": "Storage Row",
+                      "width": "fill_container",
+                      "height": 44,
+                      "stroke": "#F0F0F0",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uHUIy",
+                          "name": "Storage Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "hard-drive",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "SqyxM",
+                          "name": "Storage Label",
+                          "fill": "$ink",
+                          "content": "Storage",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Luc2j",
+                          "name": "Storage Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "sZ6FH",
+                          "name": "Storage Count",
+                          "fill": "$text-muted",
+                          "content": "1,540",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "KHqAG",
+                          "name": "Storage Chevron",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NQXoV",
+                      "name": "Motherboards Row",
+                      "width": "fill_container",
+                      "height": 44,
+                      "stroke": "#F0F0F0",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "U75hy",
+                          "name": "Motherboards Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "circuit-board",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "p0MeQ8",
+                          "name": "Motherboards Label",
+                          "fill": "$ink",
+                          "content": "Motherboards",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xRKBV",
+                          "name": "Motherboards Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "hvoMc",
+                          "name": "Motherboards Count",
+                          "fill": "$text-muted",
+                          "content": "860",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "ueQRu",
+                          "name": "Motherboards Chevron",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "NxtyI",
+          "name": "Latest Prices Section",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            64,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "j6zrFZ",
+              "name": "Live Feed",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 4,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dlW2V",
+                  "name": "Feed Header",
+                  "width": "fill_container",
+                  "height": 40,
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Psw6j",
+                      "name": "Feed Header Left",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "R0Uow",
+                          "name": "Feed Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZTScD",
+                          "name": "Feed Title",
+                          "fill": "$ink",
+                          "content": "Latest prices",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ii8wf",
+                      "name": "Feed Spacer",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "frame",
+                      "id": "C5UhQ",
+                      "name": "Refresh Button",
+                      "width": 26,
+                      "height": 26,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "CI03d",
+                          "x": 6,
+                          "y": 6,
+                          "name": "Refresh Icon",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "refresh-cw",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "qWZp3",
+                      "name": "Feed Updated",
+                      "fill": "$text-muted",
+                      "content": "updated 4 min ago",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TCQfi",
+                  "name": "GeForce RTX 4070 SUPER Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qeM5Y",
+                      "name": "GeForce RTX 4070 SUPER Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "hieu101193",
+                        "link": "https://unsplash.com/@hieu101193",
+                        "author": "Đào Hiếu"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1727176763561-7eeb4bb193ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzQ3MTB8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c3PXg",
+                      "name": "GeForce RTX 4070 SUPER Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KzgR0",
+                          "name": "GeForce RTX 4070 SUPER Name",
+                          "fill": "$ink",
+                          "content": "GeForce RTX 4070 SUPER",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fG1Da",
+                          "name": "GeForce RTX 4070 SUPER Spec",
+                          "fill": "$text-muted",
+                          "content": "12GB · 3 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QTG31",
+                      "name": "GeForce RTX 4070 SUPER Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HZ9XZ",
+                          "name": "GeForce RTX 4070 SUPER Price",
+                          "fill": "$ink",
+                          "content": "Rs 189,999",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "asrd7",
+                          "name": "GeForce RTX 4070 SUPER Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 189,999 – 205,000",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "D3f38f",
+                      "name": "GeForce RTX 4070 SUPER Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Q8pCak",
+                  "name": "Radeon RX 7800 XT Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LJkXm",
+                      "name": "Radeon RX 7800 XT Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "brechtcorbeel",
+                        "link": "https://unsplash.com/@brechtcorbeel",
+                        "author": "Brecht Corbeel"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1741392078752-814756273419?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzQ3MTF8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pTYuG",
+                      "name": "Radeon RX 7800 XT Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xc9ka",
+                          "name": "Radeon RX 7800 XT Name",
+                          "fill": "$ink",
+                          "content": "Radeon RX 7800 XT",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TZPty",
+                          "name": "Radeon RX 7800 XT Spec",
+                          "fill": "$text-muted",
+                          "content": "16GB · 2 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jaVrv",
+                      "name": "Radeon RX 7800 XT Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "acdID",
+                          "name": "Radeon RX 7800 XT Price",
+                          "fill": "$ink",
+                          "content": "Rs 164,500",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "edpeZ",
+                          "name": "Radeon RX 7800 XT Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 164,500 – 178,000",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "q8MTU8",
+                      "name": "Radeon RX 7800 XT Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RFoqv",
+                  "name": "Core i5-14600K Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nZ9fl",
+                      "name": "Core i5-14600K Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "brechtcorbeel",
+                        "link": "https://unsplash.com/@brechtcorbeel",
+                        "author": "Brecht Corbeel"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1782443705463-b39530f72cd7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzQ3MTF8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Bo9CM",
+                      "name": "Core i5-14600K Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DlppT",
+                          "name": "Core i5-14600K Name",
+                          "fill": "$ink",
+                          "content": "Core i5-14600K",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yjr1L",
+                          "name": "Core i5-14600K Spec",
+                          "fill": "$text-muted",
+                          "content": "6P + 8E · 4 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hUecc",
+                      "name": "Core i5-14600K Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VZGZv",
+                          "name": "Core i5-14600K Price",
+                          "fill": "$ink",
+                          "content": "Rs 74,900",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "e6q32O",
+                          "name": "Core i5-14600K Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 74,900 – 81,500",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "cxWTg",
+                      "name": "Core i5-14600K Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZDmcf",
+                  "name": "Ryzen 7 7800X3D Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sV4qI",
+                      "name": "Ryzen 7 7800X3D Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "abject",
+                        "link": "https://unsplash.com/@abject",
+                        "author": "benjamin lehman"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1629725413198-8cbebe94f3a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzQ3MTJ8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bZyRc",
+                      "name": "Ryzen 7 7800X3D Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UkdEm",
+                          "name": "Ryzen 7 7800X3D Name",
+                          "fill": "$ink",
+                          "content": "Ryzen 7 7800X3D",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "pZBOg",
+                          "name": "Ryzen 7 7800X3D Spec",
+                          "fill": "$text-muted",
+                          "content": "8C / 16T · 4 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "U3BQ4",
+                      "name": "Ryzen 7 7800X3D Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Zh5BN",
+                          "name": "Ryzen 7 7800X3D Price",
+                          "fill": "$ink",
+                          "content": "Rs 129,500",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "rqmHl",
+                          "name": "Ryzen 7 7800X3D Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 129,500 – 136,900",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "jlzJj",
+                      "name": "Ryzen 7 7800X3D Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SaVKW",
+                  "name": "32GB DDR5 6000 Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SEPYQ",
+                      "name": "32GB DDR5 6000 Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "ninjason",
+                        "link": "https://unsplash.com/@ninjason",
+                        "author": "Jason Leung"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1730578726140-20de7fed3943?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzQ3MTN8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IJZg5",
+                      "name": "32GB DDR5 6000 Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mOumO",
+                          "name": "32GB DDR5 6000 Name",
+                          "fill": "$ink",
+                          "content": "32GB DDR5 6000",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "qcEdL",
+                          "name": "32GB DDR5 6000 Spec",
+                          "fill": "$text-muted",
+                          "content": "2 × 16GB · 3 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k4hSZ7",
+                      "name": "32GB DDR5 6000 Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "XJbtg",
+                          "name": "32GB DDR5 6000 Price",
+                          "fill": "$ink",
+                          "content": "Rs 27,400",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WiPPD",
+                          "name": "32GB DDR5 6000 Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 27,400 – 30,900",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "TJbhr",
+                      "name": "32GB DDR5 6000 Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AwblF",
+                  "name": "2TB NVMe SSD Gen4 Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Q0PFN",
+                      "name": "2TB NVMe SSD Gen4 Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "malikaakash2112",
+                        "link": "https://unsplash.com/@malikaakash2112",
+                        "author": "Aakash Malik"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1760623227551-2eae8f9cb675?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzQ3MTR8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JNRo4",
+                      "name": "2TB NVMe SSD Gen4 Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "It4HX",
+                          "name": "2TB NVMe SSD Gen4 Name",
+                          "fill": "$ink",
+                          "content": "2TB NVMe SSD Gen4",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NbI96",
+                          "name": "2TB NVMe SSD Gen4 Spec",
+                          "fill": "$text-muted",
+                          "content": "5 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ae1UN",
+                      "name": "2TB NVMe SSD Gen4 Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N58Kx",
+                          "name": "2TB NVMe SSD Gen4 Price",
+                          "fill": "$ink",
+                          "content": "Rs 31,900",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "BGivq",
+                          "name": "2TB NVMe SSD Gen4 Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 31,900 – 36,800",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "neMrp",
+                      "name": "2TB NVMe SSD Gen4 Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "c2egow",
+                  "name": "Core i7-14700K Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q18wO",
+                      "name": "Core i7-14700K Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "brechtcorbeel",
+                        "link": "https://unsplash.com/@brechtcorbeel",
+                        "author": "Brecht Corbeel"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1782443705480-5518223ceabe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzUzMjN8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pcOXd",
+                      "name": "Core i7-14700K Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QPSIs",
+                          "name": "Core i7-14700K Name",
+                          "fill": "$ink",
+                          "content": "Core i7-14700K",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "oUb9H",
+                          "name": "Core i7-14700K Spec",
+                          "fill": "$text-muted",
+                          "content": "20C / 28T · 3 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fBp9G",
+                      "name": "Core i7-14700K Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rp2Kt",
+                          "name": "Core i7-14700K Price",
+                          "fill": "$ink",
+                          "content": "Rs 138,900",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RL17a",
+                          "name": "Core i7-14700K Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 138,900 – 149,000",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "C8CvJ",
+                      "name": "Core i7-14700K Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lPPVN",
+                  "name": "850W Gold PSU Row",
+                  "width": "fill_container",
+                  "height": 60,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JxwDh",
+                      "name": "850W Gold PSU Thumb",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "jsimba_",
+                        "link": "https://unsplash.com/@jsimba_",
+                        "author": "Jordi S"
+                      },
+                      "width": 52,
+                      "height": 40,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1775700676090-bef21bacd6cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODY0NzUzMjR8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 3,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "l6p00O",
+                      "name": "850W Gold PSU Mid",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "M1L6i",
+                          "name": "850W Gold PSU Name",
+                          "fill": "$ink",
+                          "content": "850W Gold PSU",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "hlOyq",
+                          "name": "850W Gold PSU Spec",
+                          "fill": "$text-muted",
+                          "content": "80+ Gold · 4 vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gCEbj",
+                      "name": "850W Gold PSU Price Block",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WDcKZ",
+                          "name": "850W Gold PSU Price",
+                          "fill": "$ink",
+                          "content": "Rs 24,800",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "cqFwX",
+                          "name": "850W Gold PSU Range",
+                          "fill": "$text-muted",
+                          "content": "Rs 24,800 – 29,500",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "JmoEg",
+                      "name": "850W Gold PSU Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DLEEn",
+          "name": "Vendors Section",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            64,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "ohDTd",
+              "name": "Vendors Head",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "D4wgo",
+                  "name": "Vendors Title Group",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F6Vuj",
+                      "name": "Vendors Title",
+                      "fill": "$ink",
+                      "content": "Vendors",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 20,
+                      "fontWeight": "650"
+                    },
+                    {
+                      "type": "text",
+                      "id": "N2eN40",
+                      "name": "Vendors Count",
+                      "fill": "$text-secondary",
+                      "content": "9 live · 1 stale",
+                      "fontFamily": "$font-data",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "q0QFD",
+                  "name": "Vendor Search",
+                  "width": 240,
+                  "height": 36,
+                  "fill": "$surface",
+                  "cornerRadius": 4,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "i9ylM",
+                      "name": "Vendor Search Icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "G0mxpp",
+                      "name": "Vendor Search Placeholder",
+                      "fill": "$text-muted",
+                      "content": "Search vendors",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fRNdo",
+              "name": "Vendors Table",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 4,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CPunN",
+                  "name": "Table Head Row",
+                  "width": "fill_container",
+                  "height": 38,
+                  "fill": "#F7F7F7",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Uo6PN",
+                      "name": "Vendor Head",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bIWXb",
+                          "name": "Vendor Head Label",
+                          "fill": "$text-muted",
+                          "content": "VENDOR",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D7mgl0",
+                      "name": "Status Head",
+                      "width": 120,
+                      "height": "fill_container",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "flOQl",
+                          "name": "Status Head Label",
+                          "fill": "$text-muted",
+                          "content": "STATUS",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AhON6",
+                      "name": "Listings Head",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "knDQL",
+                          "name": "Listings Head Label",
+                          "fill": "$text-muted",
+                          "content": "LISTINGS",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Lz4NF",
+                      "name": "Updated Head",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QL1BP",
+                          "name": "Updated Head Label",
+                          "fill": "$text-muted",
+                          "content": "LAST UPDATED",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R1Y3J",
+                      "name": "Link Head",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "v8uz6E",
+                          "x": 13,
+                          "y": 12,
+                          "name": "Link Head Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KiEkl",
+                  "name": "CZone Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GjgiJ",
+                      "name": "CZone Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "bnWwx",
+                          "name": "CZone Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XLnB6",
+                              "name": "CZone Initial",
+                              "fill": "#666666",
+                              "content": "C",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Xw4C0",
+                          "name": "CZone Name",
+                          "fill": "$ink",
+                          "content": "CZone",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wJfgW",
+                      "name": "CZone Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "h6y5XG",
+                          "name": "CZone Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "jM1QF",
+                          "name": "CZone Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v5ggB",
+                      "name": "CZone Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "I9pBAm",
+                          "name": "CZone Listings",
+                          "fill": "$text-secondary",
+                          "content": "2,480",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xlc0N",
+                      "name": "CZone Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YtFfx",
+                          "name": "CZone Updated",
+                          "fill": "$text-secondary",
+                          "content": "4 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EVpzr",
+                      "name": "CZone Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "WcIpe",
+                          "x": 13,
+                          "y": 18,
+                          "name": "CZone Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Qjrw4",
+                  "name": "Galaxy Computers Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Gl4V5",
+                      "name": "Galaxy Computers Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "zwvbn",
+                          "name": "Galaxy Computers Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K5jpk",
+                              "name": "Galaxy Computers Initial",
+                              "fill": "#666666",
+                              "content": "G",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Wz0OV",
+                          "name": "Galaxy Computers Name",
+                          "fill": "$ink",
+                          "content": "Galaxy Computers",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "s3OGD",
+                      "name": "Galaxy Computers Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "FWlDw",
+                          "name": "Galaxy Computers Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "P35zop",
+                          "name": "Galaxy Computers Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "A1cYc",
+                      "name": "Galaxy Computers Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oi3t2",
+                          "name": "Galaxy Computers Listings",
+                          "fill": "$text-secondary",
+                          "content": "1,930",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LxtC5",
+                      "name": "Galaxy Computers Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "X2DJPF",
+                          "name": "Galaxy Computers Updated",
+                          "fill": "$text-secondary",
+                          "content": "6 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V7M75L",
+                      "name": "Galaxy Computers Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Z1Yxr",
+                          "x": 13,
+                          "y": 18,
+                          "name": "Galaxy Computers Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "njAb6",
+                  "name": "PakByte Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dD1WH",
+                      "name": "PakByte Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WXPhY",
+                          "name": "PakByte Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "kHZc8",
+                              "name": "PakByte Initial",
+                              "fill": "#666666",
+                              "content": "P",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "WitYj",
+                          "name": "PakByte Name",
+                          "fill": "$ink",
+                          "content": "PakByte",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S6ix2t",
+                      "name": "PakByte Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "tP5Hx",
+                          "name": "PakByte Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "mhhw0",
+                          "name": "PakByte Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GQrvM",
+                      "name": "PakByte Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qF6Os",
+                          "name": "PakByte Listings",
+                          "fill": "$text-secondary",
+                          "content": "1,210",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "SSJwf",
+                      "name": "PakByte Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mXUhB",
+                          "name": "PakByte Updated",
+                          "fill": "$text-secondary",
+                          "content": "11 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y6Pmu",
+                      "name": "PakByte Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "kFDcu",
+                          "x": 13,
+                          "y": 18,
+                          "name": "PakByte Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gfJjI",
+                  "name": "TechBazaar Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "K99uW",
+                      "name": "TechBazaar Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WJB5v",
+                          "name": "TechBazaar Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SBgCQ",
+                              "name": "TechBazaar Initial",
+                              "fill": "#666666",
+                              "content": "T",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "dWrLF",
+                          "name": "TechBazaar Name",
+                          "fill": "$ink",
+                          "content": "TechBazaar",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x6aZW",
+                      "name": "TechBazaar Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "IxbQV",
+                          "name": "TechBazaar Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "W2bBIi",
+                          "name": "TechBazaar Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f30SD",
+                      "name": "TechBazaar Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TmaQu",
+                          "name": "TechBazaar Listings",
+                          "fill": "$text-secondary",
+                          "content": "860",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Bzh9U",
+                      "name": "TechBazaar Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gKbgT",
+                          "name": "TechBazaar Updated",
+                          "fill": "$text-secondary",
+                          "content": "14 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vI5de",
+                      "name": "TechBazaar Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "WNYLi",
+                          "x": 13,
+                          "y": 18,
+                          "name": "TechBazaar Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P38kH",
+                  "name": "ZAH Computers Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "XQXHC",
+                      "name": "ZAH Computers Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "B2KsyO",
+                          "name": "ZAH Computers Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CJ9pm",
+                              "name": "ZAH Computers Initial",
+                              "fill": "#666666",
+                              "content": "Z",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "oF2Hd",
+                          "name": "ZAH Computers Name",
+                          "fill": "$ink",
+                          "content": "ZAH Computers",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ok7Xg",
+                      "name": "ZAH Computers Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "wnfBh",
+                          "name": "ZAH Computers Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "WSWRS",
+                          "name": "ZAH Computers Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aANKd",
+                      "name": "ZAH Computers Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Bg9ML",
+                          "name": "ZAH Computers Listings",
+                          "fill": "$text-secondary",
+                          "content": "740",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yNKgl",
+                      "name": "ZAH Computers Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Hrwrq",
+                          "name": "ZAH Computers Updated",
+                          "fill": "$text-secondary",
+                          "content": "22 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F8w0To",
+                      "name": "ZAH Computers Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "KwFH1",
+                          "x": 13,
+                          "y": 18,
+                          "name": "ZAH Computers Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IJU0g",
+                  "name": "Shophive Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "t0oYH",
+                      "name": "Shophive Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "O9zvf",
+                          "name": "Shophive Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "L0utjY",
+                              "name": "Shophive Initial",
+                              "fill": "#666666",
+                              "content": "S",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "M1b1yM",
+                          "name": "Shophive Name",
+                          "fill": "$ink",
+                          "content": "Shophive",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ekTQH",
+                      "name": "Shophive Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "X6I4t",
+                          "name": "Shophive Dot",
+                          "fill": "$live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "vaEHj",
+                          "name": "Shophive Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m0Hac",
+                      "name": "Shophive Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "A2XOK",
+                          "name": "Shophive Listings",
+                          "fill": "$text-secondary",
+                          "content": "1,540",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o3RLz5",
+                      "name": "Shophive Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Z7fNg",
+                          "name": "Shophive Updated",
+                          "fill": "$text-secondary",
+                          "content": "31 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y5fvp",
+                      "name": "Shophive Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "sCrNZ",
+                          "x": 13,
+                          "y": 18,
+                          "name": "Shophive Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nF4Yr",
+                  "name": "ExtremePC Row",
+                  "width": "fill_container",
+                  "height": 50,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JrZS7",
+                      "name": "ExtremePC Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eAf0J",
+                          "name": "ExtremePC Avatar",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "boPYh",
+                              "name": "ExtremePC Initial",
+                              "fill": "#666666",
+                              "content": "E",
+                              "fontFamily": "$font-data",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "b1DQ4",
+                          "name": "ExtremePC Name",
+                          "fill": "$ink",
+                          "content": "ExtremePC",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kTv2H",
+                      "name": "ExtremePC Status Cell",
+                      "width": 120,
+                      "height": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "ZeaWS",
+                          "name": "ExtremePC Dot",
+                          "fill": "$stale",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "E4gV5",
+                          "name": "ExtremePC Status",
+                          "fill": "$stale",
+                          "content": "Stale",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "id86h",
+                      "name": "ExtremePC Listings Cell",
+                      "width": 110,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "R309F",
+                          "name": "ExtremePC Listings",
+                          "fill": "$text-secondary",
+                          "content": "690",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d41eTU",
+                      "name": "ExtremePC Updated Cell",
+                      "width": 150,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JaIjJ",
+                          "name": "ExtremePC Updated",
+                          "fill": "$stale",
+                          "content": "2 days ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CnOmd",
+                      "name": "ExtremePC Link Cell",
+                      "width": 40,
+                      "height": "fill_container",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "u2ogSu",
+                          "x": 13,
+                          "y": 18,
+                          "name": "ExtremePC Link Icon",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "external-link",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "H9QUQ",
+              "name": "Show More Row",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oGNt3",
+                  "name": "Show More Button",
+                  "height": 40,
+                  "fill": "$surface",
+                  "cornerRadius": 4,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "padding": [
+                    0,
+                    24
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "L71VR",
+                      "name": "Show More Label",
+                      "fill": "$ink",
+                      "content": "Show more vendors",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "Z06mj",
+                      "name": "Show More Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "$ink"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Sxfjk",
+          "name": "Footer",
+          "width": "fill_container",
+          "fill": "$ink",
+          "layout": "vertical",
+          "gap": 36,
+          "padding": [
+            56,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "tYwji",
+              "name": "Footer Top",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oTlZF",
+                  "name": "Footer Brand",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "x0UOp",
+                      "name": "Footer Lockup",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VVjKy",
+                          "name": "Footer Mark",
+                          "width": 18,
+                          "height": 18,
+                          "fill": "$accent",
+                          "cornerRadius": 3,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Dsa0Z",
+                              "x": 3,
+                              "y": 3,
+                              "name": "Footer Mark Icon",
+                              "width": 12,
+                              "height": 12,
+                              "icon": "search",
+                              "library": "lucide",
+                              "fill": "#FFFFFF"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "BtDuo",
+                          "name": "Footer Name",
+                          "fill": "#FFFFFF",
+                          "content": "Dhoondlai",
+                          "fontFamily": "$font-heading",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "KHWSh",
+                      "name": "Footer Line",
+                      "fill": "#A3A3A3",
+                      "content": "Compare prices across Pakistan's PC vendors.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rXRts",
+                  "name": "Footer Columns",
+                  "gap": 64,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BXW2S",
+                      "name": "Categories Column",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SUSIb",
+                          "name": "Categories Head",
+                          "fill": "#D4D4D4",
+                          "content": "Categories",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "OMgaM",
+                          "name": "Categories Graphics cards",
+                          "fill": "#A3A3A3",
+                          "content": "Graphics cards",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "r9eFeU",
+                          "name": "Categories Processors",
+                          "fill": "#A3A3A3",
+                          "content": "Processors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "a8bmMi",
+                          "name": "Categories Memory",
+                          "fill": "#A3A3A3",
+                          "content": "Memory",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YPKE4",
+                          "name": "Categories Storage",
+                          "fill": "#A3A3A3",
+                          "content": "Storage",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "auIlh",
+                      "name": "Vendors Column",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JV3Jx",
+                          "name": "Vendors Head",
+                          "fill": "#D4D4D4",
+                          "content": "Vendors",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gVs4g",
+                          "name": "Vendors Vendor status",
+                          "fill": "#A3A3A3",
+                          "content": "Vendor status",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fbuSz",
+                          "name": "Vendors Request a vendor",
+                          "fill": "#A3A3A3",
+                          "content": "Request a vendor",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vKIQN",
+              "name": "Footer Bottom",
+              "width": "fill_container",
+              "stroke": "#2A2A2A",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                24,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "t4IW22",
+                  "name": "Copyright",
+                  "fill": "#8A8A8A",
+                  "content": "© 2025 Dhoondlai",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "O8bzB",
+                  "name": "Currency Note",
+                  "fill": "#8A8A8A",
+                  "content": "All prices in PKR",
+                  "fontFamily": "$font-data",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "RbNM7",
+      "x": 1360,
+      "y": 0,
+      "name": "Dhoondlai Mobile",
+      "clip": true,
+      "width": 390,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "E7yxw5",
+          "name": "Mobile Header",
+          "width": "fill_container",
+          "height": 56,
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "padding": [
+            0,
+            20
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "cEBlT",
+              "name": "Mobile Logo",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pYuzg",
+                  "name": "Mobile Mark",
+                  "width": 20,
+                  "height": 20,
+                  "fill": "$accent",
+                  "cornerRadius": 4,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "b7fDg",
+                      "x": 4,
+                      "y": 4,
+                      "name": "Mobile Mark Icon",
+                      "width": 12,
+                      "height": 12,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "FyGw3",
+                  "name": "Mobile Brand",
+                  "fill": "$ink",
+                  "content": "Dhoondlai",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 17,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "icon",
+              "id": "OU4P4",
+              "name": "Mobile Menu",
+              "width": 22,
+              "height": 22,
+              "icon": "menu",
+              "library": "lucide",
+              "fill": "$ink"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "VXy6h",
+          "name": "Mobile Hero",
+          "width": "fill_container",
+          "fill": "$bg",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            40,
+            20
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "O000Si",
+              "name": "Mobile Headline",
+              "fill": "$ink",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Find the best prices on PC parts",
+              "lineHeight": 1.2,
+              "fontFamily": "$font-heading",
+              "fontSize": 28,
+              "fontWeight": "650"
+            },
+            {
+              "type": "text",
+              "id": "m4hYhn",
+              "name": "Mobile Sub",
+              "fill": "$text-secondary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Live prices, stock, and warranty from every major PC vendor in Pakistan.",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "FR2NA",
+              "name": "Mobile Search Row",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "D2HjSR",
+                  "name": "Mobile Search Field",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$surface",
+                  "cornerRadius": 4,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "KZwP4",
+                      "name": "Mobile Search Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TcU0S",
+                      "name": "Mobile Search Placeholder",
+                      "fill": "$text-muted",
+                      "content": "Search GPUs, CPUs, RAM…",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "R0tswB",
+                  "name": "Mobile Search Button",
+                  "height": 48,
+                  "fill": "$accent",
+                  "cornerRadius": 4,
+                  "padding": [
+                    0,
+                    18
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k2H0Ce",
+                      "name": "Mobile Search Label",
+                      "fill": "#FFFFFF",
+                      "content": "Search",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "a3enwv",
+              "name": "Mobile Categories",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 4,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "m0lbnm",
+                  "name": "Mobile Categories Head",
+                  "width": "fill_container",
+                  "height": 36,
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "armA9",
+                      "name": "Mobile Categories Label",
+                      "fill": "$ink",
+                      "content": "Browse by category",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "I7H7w",
+                      "name": "Mobile All Parts",
+                      "fill": "$accent",
+                      "content": "All parts  →",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nICXh",
+                  "name": "M Graphics cards Row",
+                  "width": "fill_container",
+                  "height": 42,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Q89qj",
+                      "name": "M Graphics cards Icon",
+                      "width": 15,
+                      "height": 15,
+                      "icon": "cpu",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "EESd8",
+                      "name": "M Graphics cards Label",
+                      "fill": "$ink",
+                      "content": "Graphics cards",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mm0OD",
+                      "name": "M Graphics cards Spacer",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "text",
+                      "id": "zr7yn",
+                      "name": "M Graphics cards Count",
+                      "fill": "$text-muted",
+                      "content": "2,480",
+                      "fontFamily": "$font-data",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "OVM0c",
+                      "name": "M Graphics cards Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X3pZNs",
+                  "name": "M Processors Row",
+                  "width": "fill_container",
+                  "height": 42,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "f9L68W",
+                      "name": "M Processors Icon",
+                      "width": 15,
+                      "height": 15,
+                      "icon": "microchip",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "QbdzE",
+                      "name": "M Processors Label",
+                      "fill": "$ink",
+                      "content": "Processors",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G0rAYN",
+                      "name": "M Processors Spacer",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZjHwP",
+                      "name": "M Processors Count",
+                      "fill": "$text-muted",
+                      "content": "1,930",
+                      "fontFamily": "$font-data",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "rP2OV",
+                      "name": "M Processors Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ewd8K",
+                  "name": "M Memory Row",
+                  "width": "fill_container",
+                  "height": 42,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "YtSHk",
+                      "name": "M Memory Icon",
+                      "width": 15,
+                      "height": 15,
+                      "icon": "memory-stick",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "t0XaL",
+                      "name": "M Memory Label",
+                      "fill": "$ink",
+                      "content": "Memory",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CFrF8",
+                      "name": "M Memory Spacer",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "text",
+                      "id": "k1vWfa",
+                      "name": "M Memory Count",
+                      "fill": "$text-muted",
+                      "content": "1,210",
+                      "fontFamily": "$font-data",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "i8KyL",
+                      "name": "M Memory Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rfHmS",
+                  "name": "M Storage Row",
+                  "width": "fill_container",
+                  "height": 42,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "f6JP1",
+                      "name": "M Storage Icon",
+                      "width": 15,
+                      "height": 15,
+                      "icon": "hard-drive",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "evrVB",
+                      "name": "M Storage Label",
+                      "fill": "$ink",
+                      "content": "Storage",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rOFHj",
+                      "name": "M Storage Spacer",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "text",
+                      "id": "qMcBA",
+                      "name": "M Storage Count",
+                      "fill": "$text-muted",
+                      "content": "1,540",
+                      "fontFamily": "$font-data",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "nKXZC",
+                      "name": "M Storage Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "in7dm",
+          "name": "Mobile Vendors",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            32,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "E1k2x",
+              "name": "Mobile Vendors Head",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BYBCh",
+                  "name": "Mobile Vendors Title",
+                  "fill": "$ink",
+                  "content": "Vendors",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 18,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "text",
+                  "id": "i22LhU",
+                  "name": "Mobile Vendors Count",
+                  "fill": "$text-secondary",
+                  "content": "9 live · 1 stale",
+                  "fontFamily": "$font-data",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "C52KGs",
+              "name": "Mobile Vendor Search",
+              "width": "fill_container",
+              "height": 38,
+              "fill": "$bg",
+              "cornerRadius": 4,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "gap": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "JdFlJ",
+                  "name": "Mobile Vendor Search Icon",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "search",
+                  "library": "lucide",
+                  "fill": "$text-muted"
+                },
+                {
+                  "type": "text",
+                  "id": "i4HUj",
+                  "name": "Mobile Vendor Search Placeholder",
+                  "fill": "$text-muted",
+                  "content": "Search vendors",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "x75CF6",
+              "name": "Mobile Vendors Table",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 4,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "V1J2Vj",
+                  "name": "Mobile Table Head",
+                  "width": "fill_container",
+                  "height": 34,
+                  "fill": "#F7F7F7",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Sk9Cw",
+                      "name": "M Vendor Head",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gKrGj",
+                          "name": "M Vendor Head Label",
+                          "fill": "$text-muted",
+                          "content": "VENDOR",
+                          "fontFamily": "$font-data",
+                          "fontSize": 9,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M92ujC",
+                      "name": "M Status Head",
+                      "width": 80,
+                      "height": "fill_container",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hWJOd",
+                          "name": "M Status Head Label",
+                          "fill": "$text-muted",
+                          "content": "STATUS",
+                          "fontFamily": "$font-data",
+                          "fontSize": 9,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VKxFr",
+                      "name": "M Updated Head",
+                      "width": 100,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "untD4",
+                          "name": "M Updated Head Label",
+                          "fill": "$text-muted",
+                          "content": "UPDATED",
+                          "fontFamily": "$font-data",
+                          "fontSize": 9,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "V7Sot",
+                  "name": "M CZone Row",
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "UhyXA",
+                      "name": "M CZone Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "t4LXc",
+                          "name": "M CZone Avatar",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "thLlh",
+                              "name": "M CZone Initial",
+                              "fill": "#666666",
+                              "content": "C",
+                              "fontFamily": "$font-data",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "P3YR4",
+                          "name": "M CZone Name",
+                          "fill": "$ink",
+                          "content": "CZone",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Hilxz",
+                      "name": "M CZone Status Cell",
+                      "width": 80,
+                      "height": "fill_container",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "mzWRP",
+                          "name": "M CZone Dot",
+                          "fill": "$live",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "text",
+                          "id": "bwlKu",
+                          "name": "M CZone Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WIuYH",
+                      "name": "M CZone Updated Cell",
+                      "width": 100,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NHVFi",
+                          "name": "M CZone Updated",
+                          "fill": "$text-secondary",
+                          "content": "4 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MzkFt",
+                  "name": "M Galaxy Row",
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fDKaw",
+                      "name": "M Galaxy Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "zpvOh",
+                          "name": "M Galaxy Avatar",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TgD5f",
+                              "name": "M Galaxy Initial",
+                              "fill": "#666666",
+                              "content": "G",
+                              "fontFamily": "$font-data",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "rjwrk",
+                          "name": "M Galaxy Name",
+                          "fill": "$ink",
+                          "content": "Galaxy",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KBKfu",
+                      "name": "M Galaxy Status Cell",
+                      "width": 80,
+                      "height": "fill_container",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "gKmdd",
+                          "name": "M Galaxy Dot",
+                          "fill": "$live",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "text",
+                          "id": "M68mV0",
+                          "name": "M Galaxy Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bcnzB",
+                      "name": "M Galaxy Updated Cell",
+                      "width": 100,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "y5KYe",
+                          "name": "M Galaxy Updated",
+                          "fill": "$text-secondary",
+                          "content": "6 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AsUWu",
+                  "name": "M PakByte Row",
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HyTbh",
+                      "name": "M PakByte Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "U3PwAC",
+                          "name": "M PakByte Avatar",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Lb2wE",
+                              "name": "M PakByte Initial",
+                              "fill": "#666666",
+                              "content": "P",
+                              "fontFamily": "$font-data",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "yghg4",
+                          "name": "M PakByte Name",
+                          "fill": "$ink",
+                          "content": "PakByte",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "soOae",
+                      "name": "M PakByte Status Cell",
+                      "width": 80,
+                      "height": "fill_container",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "kZJGS",
+                          "name": "M PakByte Dot",
+                          "fill": "$live",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "text",
+                          "id": "injMq",
+                          "name": "M PakByte Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XTlOy",
+                      "name": "M PakByte Updated Cell",
+                      "width": 100,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FVlBK",
+                          "name": "M PakByte Updated",
+                          "fill": "$text-secondary",
+                          "content": "11 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ikN5D",
+                  "name": "M TechBazaar Row",
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dF8rw",
+                      "name": "M TechBazaar Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pjlDi",
+                          "name": "M TechBazaar Avatar",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TtQmZ",
+                              "name": "M TechBazaar Initial",
+                              "fill": "#666666",
+                              "content": "T",
+                              "fontFamily": "$font-data",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "cJP2b",
+                          "name": "M TechBazaar Name",
+                          "fill": "$ink",
+                          "content": "TechBazaar",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "s93re",
+                      "name": "M TechBazaar Status Cell",
+                      "width": 80,
+                      "height": "fill_container",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "UQ26M",
+                          "name": "M TechBazaar Dot",
+                          "fill": "$live",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "text",
+                          "id": "B7nuoH",
+                          "name": "M TechBazaar Status",
+                          "fill": "$live",
+                          "content": "Live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NHVxZ",
+                      "name": "M TechBazaar Updated Cell",
+                      "width": 100,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "w1Sjm",
+                          "name": "M TechBazaar Updated",
+                          "fill": "$text-secondary",
+                          "content": "14 min ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qzvAY",
+                  "name": "M ExtremePC Row",
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "#F0F0F0",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V5PO1J",
+                      "name": "M ExtremePC Vendor Cell",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "U9Lag",
+                          "name": "M ExtremePC Avatar",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "#F1F1EF",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Vyfw1",
+                              "name": "M ExtremePC Initial",
+                              "fill": "#666666",
+                              "content": "E",
+                              "fontFamily": "$font-data",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "k3UTk",
+                          "name": "M ExtremePC Name",
+                          "fill": "$ink",
+                          "content": "ExtremePC",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ikl4t",
+                      "name": "M ExtremePC Status Cell",
+                      "width": 80,
+                      "height": "fill_container",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "zQVUe",
+                          "name": "M ExtremePC Dot",
+                          "fill": "$stale",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "text",
+                          "id": "srQYU",
+                          "name": "M ExtremePC Status",
+                          "fill": "$stale",
+                          "content": "Stale",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cYcAF",
+                      "name": "M ExtremePC Updated Cell",
+                      "width": 100,
+                      "height": "fill_container",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "sIZdp",
+                          "name": "M ExtremePC Updated",
+                          "fill": "$stale",
+                          "content": "2 days ago",
+                          "fontFamily": "$font-data",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZNkB3",
+              "name": "Mobile Show More",
+              "width": "fill_container",
+              "height": 40,
+              "fill": "$surface",
+              "cornerRadius": 4,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "gap": 6,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cxJDM",
+                  "name": "Mobile Show More Label",
+                  "fill": "$ink",
+                  "content": "Show more vendors",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "icon",
+                  "id": "jdthj",
+                  "name": "Mobile Show More Chevron",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "chevron-down",
+                  "library": "lucide",
+                  "fill": "$ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ce9R2",
+          "name": "Mobile Footer",
+          "width": "fill_container",
+          "fill": "$ink",
+          "layout": "vertical",
+          "gap": 24,
+          "padding": [
+            32,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "y4iiZ",
+              "name": "Mobile Footer Brand",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CjvZB",
+                  "name": "Mobile Footer Mark",
+                  "width": 18,
+                  "height": 18,
+                  "fill": "$accent",
+                  "cornerRadius": 3,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "YrUMV",
+                      "x": 3,
+                      "y": 3,
+                      "name": "Mobile Footer Mark Icon",
+                      "width": 12,
+                      "height": 12,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ZbDDF",
+                  "name": "Mobile Footer Name",
+                  "fill": "#FFFFFF",
+                  "content": "Dhoondlai",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 17,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vxvVo",
+              "name": "Mobile Footer Links",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "yW8s7",
+                  "name": "M Footer Link Graphics cards",
+                  "fill": "#A3A3A3",
+                  "content": "Graphics cards",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "F7iBC",
+                  "name": "M Footer Link Processors",
+                  "fill": "#A3A3A3",
+                  "content": "Processors",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "xhfy7",
+                  "name": "M Footer Link Memory",
+                  "fill": "#A3A3A3",
+                  "content": "Memory",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "o9WfV",
+                  "name": "M Footer Link Storage",
+                  "fill": "#A3A3A3",
+                  "content": "Storage",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Tl8ad",
+                  "name": "M Footer Link Vendor status",
+                  "fill": "#A3A3A3",
+                  "content": "Vendor status",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "FvXAt",
+                  "name": "M Footer Link Request a vendor",
+                  "fill": "#A3A3A3",
+                  "content": "Request a vendor",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "b7vuX6",
+              "name": "Mobile Footer Bottom",
+              "width": "fill_container",
+              "stroke": "#2A2A2A",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                14,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cYwc0",
+                  "name": "Mobile Copyright",
+                  "fill": "#8A8A8A",
+                  "content": "© 2025 Dhoondlai",
+                  "fontFamily": "$font-body",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "PoJ5X",
+                  "name": "Mobile Currency",
+                  "fill": "#8A8A8A",
+                  "content": "PKR",
+                  "fontFamily": "$font-data",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "status-ok": {
+      "type": "color",
+      "value": "#15803d"
+    },
+    "status-ok-bg": {
+      "type": "color",
+      "value": "#dcfce7"
+    },
+    "status-stale": {
+      "type": "color",
+      "value": "#b45309"
+    },
+    "status-stale-bg": {
+      "type": "color",
+      "value": "#fef3c7"
+    },
+    "status-broken": {
+      "type": "color",
+      "value": "#dc2626"
+    },
+    "status-broken-bg": {
+      "type": "color",
+      "value": "#fee2e2"
+    },
+    "price-accent": {
+      "type": "color",
+      "value": "#15803d"
+    },
+    "bg": {
+      "type": "color",
+      "value": "#FAFAFA"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#1A1A1A"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#666666"
+    },
+    "text-muted": {
+      "type": "color",
+      "value": "#A3A3A3"
+    },
+    "border": {
+      "type": "color",
+      "value": "#E5E5E5"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#0066FF"
+    },
+    "live": {
+      "type": "color",
+      "value": "#16A34A"
+    },
+    "stale": {
+      "type": "color",
+      "value": "#D97706"
+    },
+    "broken": {
+      "type": "color",
+      "value": "#DC2626"
+    },
+    "font-heading": {
+      "type": "string",
+      "value": "Geist"
+    },
+    "font-body": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "font-data": {
+      "type": "string",
+      "value": "Geist Mono"
+    }
+  },
+  "imports": {
+    "4": "pencil:shadcn.lib.pen"
+  },
+  "fileToken": "1d392457-2dba-4c45-a4e5-6e459a48582a"
+}
