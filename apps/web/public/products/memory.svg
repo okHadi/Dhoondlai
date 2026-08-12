@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Memory module illustration">
+  <rect width="640" height="420" fill="#f7f9fc"/><g transform="translate(108 104) rotate(-8 210 95)">
+    <rect width="424" height="156" rx="12" fill="#172b48" stroke="#0066ff" stroke-width="6"/><rect x="22" y="22" width="380" height="96" rx="7" fill="#244d77"/>
+    <path d="M50 56h62M150 56h62M250 56h62M350 56h25" stroke="#8dc0ff" stroke-width="12" stroke-linecap="round"/><path d="M24 156v22M54 156v22M84 156v22M114 156v22M144 156v22M174 156v22M204 156v22M234 156v22M264 156v22M294 156v22M324 156v22M354 156v22M384 156v22" stroke="#d4e8ff" stroke-width="6"/>
+  </g><circle cx="522" cy="118" r="28" fill="#0066ff" opacity=".15"/>
+</svg>

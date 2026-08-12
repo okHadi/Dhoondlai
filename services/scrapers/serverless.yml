@@ -4,11 +4,14 @@ frameworkVersion: "4"
 provider:
   name: aws
   runtime: python3.12
-  region: ${env:AWS_REGION, 'us-east-1'}
+  region: ${env:AWS_REGION, 'ap-south-1'}
   stage: ${opt:stage, 'dev'}
   timeout: 900
-  memorySize: 256
+  memorySize: 512
   architecture: arm64
+  environment:
+    SCRAPER_INVOCATION_SOURCE: ${env:SCRAPER_INVOCATION_SOURCE, 'manual'}
+    PYTHONPATH: /var/task/.lambda-deps
 
 package:
   individually: true
@@ -16,18 +19,28 @@ package:
     - "!**"
     - "!**/__pycache__/**"
     - "!**/*.py[cod]"
+    - ".lambda-deps/**"
 
 functions:
-  example:
-    handler: src.scrapers.example.handler.run
-    description: Dhoondlai example fixture-compatible scraper
-    package:
-      patterns:
-        - src/scraper_core/**
-        - src/scrapers/example/**
-        - src/__init__.py
-        - "!**/__pycache__/**"
-        - "!**/*.py[cod]"
+  junaidtech:
+    handler: src.scrapers.junaidtech.handler.run
+    package: { patterns: ["src/scraper_core/**", "src/scrapers/junaidtech/**", ".lambda-deps/**"] }
+  rbtechngames:
+    handler: src.scrapers.rbtechngames.handler.run
+    package: { patterns: ["src/scraper_core/**", "src/scrapers/rbtechngames/**", ".lambda-deps/**"] }
+  techmatched:
+    handler: src.scrapers.techmatched.handler.run
+    package: { patterns: ["src/scraper_core/**", "src/scrapers/techmatched/**", ".lambda-deps/**"] }
+  walistech:
+    handler: src.scrapers.walistech.handler.run
+    package: { patterns: ["src/scraper_core/**", "src/scrapers/walistech/**", ".lambda-deps/**"] }
+  buyerspk:
+    handler: src.scrapers.buyerspk.handler.run
+    package: { patterns: ["src/scraper_core/**", "src/scrapers/buyerspk/**", ".lambda-deps/**"] }
+  connect2aryans:
+    handler: src.scrapers.connect2aryans.handler.run
+    package: { patterns: ["src/scraper_core/**", "src/scrapers/connect2aryans/**", ".lambda-deps/**"] }
 
-# Keep scheduling disabled until a vendor is approved and an AWS role is
-# provisioned. GitHub/AWS deployment is intentionally not performed here.
+# Runtime secrets are set as Lambda environment variables after a function is
+# bootstrapped. The GitHub workflow uploads code only, preserving those values.
+# This service does not read SSM or Secrets Manager.

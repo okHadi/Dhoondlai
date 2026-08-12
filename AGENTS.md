@@ -8,9 +8,8 @@ are legacy references and are not runtime dependencies of this repository.
 - `apps/web` is the public, SEO-first Next.js application deployed with
   OpenNext on Cloudflare Workers. Keep server-rendered metadata, canonical
   URLs, robots, sitemap, and structured-data decisions here.
-- `apps/admin` is a separate React/Vite staff surface deployed as static
-  Cloudflare assets. It is a plain operational shell until the product/UI
-  direction is approved.
+- There is no admin application in this iteration. Production scraper
+  execution is manual through the allowlisted GitHub Actions workflow.
 - `apps/api` is the public Hono CRUD Worker. Keep HTTP registration in routes,
   request translation in controllers, use cases in services, SQL/provider
   calls in repositories, and provider clients in integrations. Do not add
@@ -45,9 +44,8 @@ local acceptance surface for now.
 - Axiom export is optional and best-effort. Logs contain bounded operational
   metadata only: never tokens, request bodies, scraper content, user text, or
   credentials.
-- Analytics belongs in the web/admin integration boundary (GA4/GTM and Clarity
-  later). Do not enable trackers or collect consented user data before the
-  measurement plan is approved.
+- Analytics belongs in the web integration boundary (GA4/GTM and Clarity).
+  Keep identifiers environment-gated and never send PII.
 - Do not copy Firebase auth, Tashreeh UI, legacy PC-price routes, or old
   Terraform state into this repository.
 
@@ -77,14 +75,14 @@ local acceptance surface for now.
 - `pnpm local:smoke` runs the no-network example scraper; `pnpm
 scraper:artifact` also imports the generated Lambda artifact locally.
 - `pnpm check:compose` validates Docker Compose without starting it.
-- `pnpm check:workers` builds OpenNext/admin assets and performs web/admin/API
-  Wrangler dry-runs.
+- `pnpm check:workers` builds OpenNext assets and performs web/API Wrangler
+  dry-runs.
 - `pnpm db:up`, `pnpm db:migrate`, and `pnpm db:down` manage local Postgres
   explicitly when you choose to run it. `db:migrate` applies ordered
   migrations to an existing volume; Compose init scripts alone do not do that.
 - `pnpm db:schema:generate` regenerates the first-boot snapshot from the
   migration history.
-- `pnpm dev` starts web on `3100`, admin on `3101`, and API on `4100`.
+- `pnpm dev` starts web on `3100` and API on `4100`.
 - `pnpm local` starts Postgres and then the three development watchers.
 - `pnpm lint`, `pnpm typecheck`, and `pnpm build` validate the workspace.
 

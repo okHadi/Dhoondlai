@@ -1,2 +1,2 @@
-# Keep the scaffold standard-library-only. Add pinned parser dependencies per
-# vendor when a real source is approved, then build Linux wheels in Docker.
+# Built in the Lambda Python 3.12 image for production artifacts.
+psycopg[binary]==3.2.10

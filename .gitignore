@@ -20,4 +20,5 @@ __pycache__/
 .serverless/
 .osls/
 .osls-artifacts/
+.lambda-deps/
 .DS_Store

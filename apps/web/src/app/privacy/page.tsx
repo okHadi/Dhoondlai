@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import { SiteFooter } from "../../components/site-footer";
+import { SiteHeader } from "../../components/site-header";
+export const metadata: Metadata = { title: "Privacy", description: "Dhoondlai privacy information.", alternates: { canonical: "/privacy" } };
+export default function PrivacyPage() { return <><SiteHeader /><main className="container text-page"><p className="eyebrow">Privacy</p><h1>Privacy at Dhoondlai</h1><p className="lede">We keep the public comparison service simple and collect as little personal information as possible.</p><h2>Vendor requests</h2><p>If you suggest a vendor, we use the submitted details to review the request and communicate about it if you provide an email address.</p><h2>Analytics</h2><p>When configured, we use Google Analytics and Microsoft Clarity to understand aggregate site usage. We do not intentionally send search terms, form contents, or contact details to analytics tools.</p><h2>External sites</h2><p>Offer links take you to vendor websites. Their privacy policies and terms apply there.</p></main><SiteFooter /></>; }

@@ -1,35 +1,15 @@
 import type { Env } from "../../types";
-import {
-  assertDatabaseConfiguration,
-  getRuntimeConfig,
-} from "../../config/environment";
-import { MemoryProductRepository } from "./memory-product.repository";
-import { NeonProductRepository } from "./neon-product.repository";
-import { MemoryScraperStatusRepository } from "./memory-scraper-status.repository";
-import { NeonScraperStatusRepository } from "./neon-scraper-status.repository";
-import type { ProductRepository } from "./product.repository";
-import type { ScraperStatusRepository } from "./scraper-status.repository";
+import { assertDatabaseConfiguration, getRuntimeConfig } from "../../config/environment";
+import { MemoryCatalogRepository } from "./memory-catalog.repository";
+import { NeonCatalogRepository } from "./neon-catalog.repository";
+import type { CatalogRepository } from "./catalog.repository";
 
-export function createProductRepository(env: Env): ProductRepository {
+let localRepository: MemoryCatalogRepository | undefined;
+
+export function createCatalogRepository(env: Env): CatalogRepository {
   const config = getRuntimeConfig(env);
   assertDatabaseConfiguration(config);
-
-  if (config.databaseMode === "neon" && config.databaseUrl) {
-    return new NeonProductRepository(config.databaseUrl);
-  }
-
-  return new MemoryProductRepository();
-}
-
-export function createScraperStatusRepository(
-  env: Env,
-): ScraperStatusRepository {
-  const config = getRuntimeConfig(env);
-  assertDatabaseConfiguration(config);
-
-  if (config.databaseMode === "neon" && config.databaseUrl) {
-    return new NeonScraperStatusRepository(config.databaseUrl);
-  }
-
-  return new MemoryScraperStatusRepository();
+  if (config.databaseMode === "neon" && config.databaseUrl) return new NeonCatalogRepository(config.databaseUrl);
+  localRepository ??= new MemoryCatalogRepository();
+  return localRepository;
 }

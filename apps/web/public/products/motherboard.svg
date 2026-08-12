@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Motherboard illustration">
+  <rect width="640" height="420" fill="#f7f9fc"/><g transform="translate(150 54)">
+    <path d="M36 0h232l68 68v246H0V36z" fill="#12263e" stroke="#0066ff" stroke-width="7"/><rect x="48" y="44" width="100" height="100" fill="#1e4870" stroke="#8fc2ff" stroke-width="4"/><rect x="182" y="48" width="88" height="30" rx="4" fill="#dcecff"/><rect x="182" y="96" width="88" height="30" rx="4" fill="#dcecff"/><circle cx="214" cy="216" r="45" fill="#1e4870" stroke="#8fc2ff" stroke-width="4"/><path d="M42 188h92M42 220h54M42 252h92M278 160v108M168 160v52M168 250v48" stroke="#65a6ff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

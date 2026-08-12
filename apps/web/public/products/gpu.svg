@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Graphics card illustration">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#10243f"/><stop offset="1" stop-color="#0066ff"/></linearGradient></defs>
+  <rect width="640" height="420" fill="#f7f9fc"/><g transform="translate(92 92) rotate(-7 230 120)">
+    <rect width="456" height="212" rx="18" fill="url(#g)"/><rect x="18" y="18" width="420" height="174" rx="12" fill="#10213b" stroke="#7db2ff" stroke-width="3"/>
+    <circle cx="140" cy="104" r="56" fill="#132f54" stroke="#65a6ff" stroke-width="4"/><circle cx="140" cy="104" r="24" fill="#0d1b2e" stroke="#9ac7ff" stroke-width="3"/>
+    <circle cx="310" cy="104" r="56" fill="#132f54" stroke="#65a6ff" stroke-width="4"/><circle cx="310" cy="104" r="24" fill="#0d1b2e" stroke="#9ac7ff" stroke-width="3"/>
+    <path d="M42 68h58M350 58h54M350 150h54" stroke="#8fc2ff" stroke-width="6" stroke-linecap="round" opacity=".75"/><rect x="456" y="62" width="28" height="94" rx="4" fill="#d9e7f8"/>
+  </g><path d="M110 344h420" stroke="#0066ff" stroke-width="5" stroke-linecap="round" opacity=".22"/>
+</svg>

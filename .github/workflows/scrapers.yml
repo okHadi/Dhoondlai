@@ -1,38 +1,36 @@
-name: Scraper checks
+name: Scrapers
 
 on:
-  pull_request:
-    paths:
-      - "services/scrapers/**"
-      - ".github/workflows/scrapers.yml"
-  push:
-    branches: [main]
-    paths:
-      - "services/scrapers/**"
-      - ".github/workflows/scrapers.yml"
+  workflow_dispatch:
+    inputs:
+      vendor:
+        description: Vendor Lambda to invoke, or all
+        required: true
+        default: techmatched
+        type: choice
+        options: [junaidtech, rbtechngames, techmatched, walistech, buyerspk, connect2aryans, all]
+      category:
+        description: Category to scrape
+        required: true
+        default: processors
+        type: choice
+        options: [all, processors, graphics-cards, motherboards, memory, storage]
+      deploy:
+        description: Deploy the selected function before invoking it
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
-  fixture-smoke:
+  scrape:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: services/scrapers
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Run no-network fixture smoke
-        run: PYTHONPATH=src python -m scraper_runner --vendor example --dry-run
-
-  osls-dry-run:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: services/scrapers
+    env:
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -42,11 +40,42 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install OSLS only
-        run: pnpm install --filter @dhoondlai/scrapers... --no-frozen-lockfile
-        working-directory: .
-      - name: Render deployment plan without credentials
-        run: pnpm osls:print
-      - name: Import generated artifact without credentials
-        run: pnpm smoke:artifact
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @dhoondlai/scrapers smoke
+      - name: Deploy selected vendor
+        if: ${{ inputs.deploy }}
+        working-directory: services/scrapers
+        run: |
+          set -euo pipefail
+          # Build Linux/ARM64 runtime wheels before creating individual
+          # Lambda archives. The upload step below only replaces code and
+          # deliberately preserves each function's existing environment.
+          OSLS_STAGE=production pnpm package
+          vendors=(junaidtech rbtechngames techmatched walistech buyerspk connect2aryans)
+          if [ "${{ inputs.vendor }}" != "all" ]; then vendors=("${{ inputs.vendor }}"); fi
+          for vendor in "${vendors[@]}"; do
+            archive=".serverless/dhoondlai-scrapers-${vendor}.zip"
+            if [ ! -f "$archive" ]; then archive=".serverless/${vendor}.zip"; fi
+            function_name="dhoondlai-scrapers-production-${vendor}"
+            update_json="$(aws lambda update-function-code --function-name "$function_name" --zip-file "fileb://$archive" --publish)"
+            test -n "$(jq -r '.CodeSha256 // empty' <<<"$update_json")"
+            aws lambda wait function-updated-v2 --function-name "$function_name"
+          done
+      - name: Invoke selected vendor
+        env:
+          SELECTED_VENDOR: ${{ inputs.vendor }}
+          SELECTED_CATEGORY: ${{ inputs.category }}
+        run: |
+          set -euo pipefail
+          vendors=(junaidtech rbtechngames techmatched walistech buyerspk connect2aryans)
+          if [ "$SELECTED_VENDOR" != "all" ]; then vendors=("$SELECTED_VENDOR"); fi
+          for vendor in "${vendors[@]}"; do
+            function_name="dhoondlai-scrapers-production-${vendor}"
+            config_json="$(aws lambda get-function-configuration --function-name "$function_name")"
+            jq -e '.Runtime == "python3.12" and (.Architectures | index("arm64")) and .Timeout >= 300 and (.Handler | endswith(".handler.run"))' <<<"$config_json" >/dev/null
+            invoke_metadata="$(aws lambda invoke --function-name "$function_name" --invocation-type RequestResponse \
+              --payload "$(jq -cn --arg category "$SELECTED_CATEGORY" '{category:$category, invocation_source:"github_actions"}')" \
+              "/tmp/${vendor}.json")"
+            jq -e '(.FunctionError // null) == null' <<<"$invoke_metadata" >/dev/null
+            jq -e '.status == "succeeded" and (.items_scraped > 0)' "/tmp/${vendor}.json"
+          done

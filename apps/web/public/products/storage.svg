@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="SSD illustration">
+  <rect width="640" height="420" fill="#f7f9fc"/><g transform="translate(118 106) rotate(6 202 95)">
+    <rect width="404" height="150" rx="14" fill="#10243f" stroke="#0066ff" stroke-width="7"/><rect x="26" y="26" width="148" height="98" rx="8" fill="#dcecff"/><rect x="198" y="26" width="176" height="14" rx="7" fill="#82b6ff"/><rect x="198" y="54" width="116" height="14" rx="7" fill="#4c8be2"/><rect x="198" y="82" width="154" height="14" rx="7" fill="#4c8be2"/><circle cx="100" cy="75" r="30" fill="#0066ff"/><path d="M100 58v34M83 75h34" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

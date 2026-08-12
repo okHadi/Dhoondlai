@@ -10,13 +10,12 @@
   "scripts": {
     "build": "turbo run build",
     "check:compose": "docker compose -f local/compose.yml config",
-    "check:workers": "pnpm --filter @dhoondlai/web exec opennextjs-cloudflare build && pnpm --filter @dhoondlai/admin build && pnpm --filter @dhoondlai/web exec wrangler deploy --dry-run --env preview && pnpm --filter @dhoondlai/admin exec wrangler deploy --dry-run --env preview && pnpm --filter @dhoondlai/api exec wrangler deploy --dry-run --env preview",
+    "check:workers": "pnpm --filter @dhoondlai/web exec opennextjs-cloudflare build && pnpm --filter @dhoondlai/web exec wrangler deploy --dry-run --env preview && pnpm --filter @dhoondlai/api exec wrangler deploy --dry-run --env preview",
     "db:down": "docker compose -f local/compose.yml down",
     "db:migrate": "bash database/migrate-local.sh",
     "db:schema:generate": "bash database/generate-schema.sh",
     "db:up": "docker compose -f local/compose.yml up -d --wait postgres",
-    "dev": "concurrently --kill-others-on-fail --names api,web,admin --prefix-colors cyan,magenta,yellow \"pnpm --filter @dhoondlai/api dev\" \"pnpm --filter @dhoondlai/web dev\" \"pnpm --filter @dhoondlai/admin dev\"",
-    "dev:admin": "pnpm --filter @dhoondlai/admin dev",
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors cyan,magenta \"pnpm --filter @dhoondlai/api dev\" \"pnpm --filter @dhoondlai/web dev\"",
     "dev:api": "pnpm --filter @dhoondlai/api dev",
     "dev:web": "pnpm --filter @dhoondlai/web dev",
     "format": "prettier --write .",
@@ -29,6 +28,9 @@
     "local:smoke": "pnpm --filter @dhoondlai/scrapers smoke",
     "scraper:example": "pnpm --filter @dhoondlai/scrapers smoke",
     "scraper:artifact": "pnpm --filter @dhoondlai/scrapers smoke:artifact",
+    "scraper:live:validate": "pnpm --filter @dhoondlai/scrapers validate:live",
+    "scraper:live:validate:graphics": "pnpm --filter @dhoondlai/scrapers validate:live:graphics",
+    "scraper:live:validate:all": "pnpm --filter @dhoondlai/scrapers validate:live:all",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {

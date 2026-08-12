@@ -25,7 +25,7 @@ services:
     environment:
       PYTHONPATH: /app/src
     command:
-      ["python", "-m", "scraper_runner", "--vendor", "example", "--dry-run"]
+      ["python", "-m", "scraper_runner", "--vendor", "all", "--dry-run"]
 
 volumes:
   dhoondlai-postgres:
