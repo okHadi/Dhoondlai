@@ -31,11 +31,11 @@ pnpm scraper:example
 pnpm dev
 ```
 
-- Web: `http://localhost:3100`
-- API: `http://localhost:4100`
+- Web: `http://localhost:3200`
+- API: `http://localhost:4201`
 - Postgres: `localhost:5434`
 
-The API uses sample data locally. Set `DATABASE_MODE=neon` and `DATABASE_URL` when using a Neon database.
+Local Wrangler uses its Hyperdrive development binding to read the Postgres container. Run a complete scraper import to fill the catalogue.
 
 ## Useful commands
 
@@ -47,6 +47,8 @@ The API uses sample data locally. Set `DATABASE_MODE=neon` and `DATABASE_URL` wh
 - `pnpm scraper:live:validate` — Read processor listings without writing any database or run state.
 - `pnpm scraper:live:validate:graphics` — Read graphics-card listings without writing any database or run state.
 - `pnpm scraper:live:validate:all` — Read every configured category for every vendor.
+- `pnpm scraper:normalize` — Resume Gemma name normalization for new local offers.
+- `pnpm scraper:normalize:check` — Verify required migrations and zero unresolved offers before deployment.
 - `pnpm db:migrate` — Apply migrations to local Postgres.
 
 ## Production setup
@@ -59,8 +61,9 @@ The API uses sample data locally. Set `DATABASE_MODE=neon` and `DATABASE_URL` wh
 - Set `DATABASE_URL`, `GEMINI_API_KEY`, and optional `ENABLE_LLM_ENRICHMENT=1` directly on each Lambda function. No SSM or Secrets Manager lookup is used.
 - Set `NEXT_PUBLIC_GTM_ID` (preferred), `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_CLARITY_ID`, and the Google Search Console HTML-tag value (`NEXT_PUBLIC_GSC_VERIFICATION`) at the web build. Add the production domain to Search Console and submit `/sitemap.xml`.
 - Scrapers are deployed and invoked independently through the manual GitHub Actions workflow with the configured AWS access-key secrets. The deploy step uploads code only, so `DATABASE_URL` and `GEMINI_API_KEY` already configured on each Lambda are preserved. Bootstrap a new function stack with OSLS once before using code-only uploads.
-- New vendors remain disabled in `scraper_vendors` until a non-persisting live validation confirms their selectors and pagination. Enable a vendor explicitly after that check.
+- Validate a new vendor without database writes before you add it to the enabled vendor manifest. Disable a vendor in `scraper_vendors` to quarantine it without deleting its data.
 - Keep `ENABLE_LLM_ENRICHMENT=0` until model output has been reviewed for the target vendor; enrichment is bounded and never controls prices, URLs, availability, or publication.
+- Apply migrations 0007 and 0008, finish the target-database normalization, and run `pnpm scraper:normalize:check` before deploying the API or scraper code. Do not run a backfill and a scraper for the same vendor at the same time.
 
 ## Data freshness
 
@@ -70,6 +73,8 @@ The API uses sample data locally. Set `DATABASE_MODE=neon` and `DATABASE_URL` wh
 - An empty Lambda event defaults to the complete configured category snapshot;
   pass a category only for a targeted run.
 - A failed or incomplete run preserves the previous snapshot.
+- A valid page with zero product links marks the vendor as `Borked` and hides its offers.
+- Known vendor links update without another LLM request. Missing links are disabled, not deleted.
 - Offers are hidden after seven days without a complete successful run.
 - Vendor freshness is shown on the home page.
 

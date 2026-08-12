@@ -2,7 +2,7 @@ import type { Env } from "../types";
 
 export type RuntimeConfig = {
   environment: string;
-  databaseMode: "memory" | "neon";
+  databaseMode: "memory" | "neon" | "postgres";
   databaseUrl?: string;
   axiomDataset?: string;
   axiomToken?: string;
@@ -10,7 +10,7 @@ export type RuntimeConfig = {
 };
 
 export function getRuntimeConfig(env: Env): RuntimeConfig {
-  const databaseMode = env.DATABASE_MODE === "neon" ? "neon" : "memory";
+  const databaseMode = env.DATABASE_MODE === "neon" ? "neon" : env.DATABASE_MODE === "postgres" ? "postgres" : "memory";
   const environment = env.ENVIRONMENT ?? "local";
 
   return {

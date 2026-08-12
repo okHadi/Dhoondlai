@@ -10,8 +10,12 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlsplit, urlu
 
 from .contracts import ScrapedProduct, ScraperResult
 from .http import FixtureHttpClient, HttpClient, HttpResponse, UrllibHttpClient
-from .llm import enrich_products
-from .repository import MemoryProductRepository, ProductRepository, RunLease, SupersededRunError, repository_for
+from .llm import EnrichmentResult, enrich_products, trusted_suggestion
+from .repository import MemoryProductRepository, ProductRepository, RunLease, SupersededRunError, invalid_product_title, repository_for
+
+
+class BorkedVendorError(RuntimeError):
+    """A vendor discovery returned zero product links."""
 
 
 DEFAULT_CARD_MARKERS = (
@@ -447,7 +451,9 @@ def parse_api_listing(response: HttpResponse, config: VendorConfig, category: st
         # WebX SKUs are model identifiers and can legitimately repeat across
         # variants; productID is the stable listing identity.
         source_id = str(raw.get("productID") or fields.get("sku") or f"{config.key}:{urlparse(link).path.rstrip('/')}")
-        raw_image = raw.get("imageUrl") or raw.get("image") or raw.get("productImage")
+        raw_image = raw.get("imageFile") or raw.get("thumbnailFile") or raw.get("imageUrl") or raw.get("image") or raw.get("productImage")
+        if not raw_image and isinstance(raw.get("productImages"), list) and raw["productImages"]:
+            raw_image = raw["productImages"][0]
         if isinstance(raw_image, dict):
             raw_image = raw_image.get("url") or raw_image.get("src")
         image_url = _image_url({"src": str(raw_image or "")}, source_url)
@@ -493,6 +499,8 @@ def validate_api_response(
         raise RuntimeError("listing API returned a blocked or challenge response; preserving the previous snapshot")
     required_products = config.minimum_products if minimum_products is None else minimum_products
     if len(products) < required_products:
+        if not products:
+            raise BorkedVendorError("vendor returned zero product links")
         raise RuntimeError(f"only {len(products)} products parsed from listing API; minimum is {required_products}")
     if any(not item.source_id or not item.name or not item.link for item in products):
         raise RuntimeError("a parsed API product is missing a required identity field")
@@ -531,6 +539,8 @@ def validate_listing_response(
         raise RuntimeError("pagination was not exhausted; preserving the previous snapshot")
     required_products = config.minimum_products if minimum_products is None else minimum_products
     if len(products) < required_products:
+        if not products:
+            raise BorkedVendorError("vendor returned zero product links")
         raise RuntimeError(f"only {len(products)} products parsed; minimum is {required_products}")
     if any(not item.source_id or not item.name or not item.link for item in products):
         raise RuntimeError("a parsed product is missing a required identity field")
@@ -553,8 +563,8 @@ class ValidationRepository(ProductRepository):
         self._generation += 1
         return RunLease(run_id=f"validation-{self._generation}", generation=self._generation)
 
-    def save_run(self, vendor: str, products: list[ScrapedProduct], complete: bool, lease: RunLease | None = None) -> tuple[int, int]:
-        del vendor, products, complete, lease
+    def save_run(self, vendor: str, products: list[ScrapedProduct], complete: bool, lease: RunLease | None = None, enrichment: EnrichmentResult | None = None) -> tuple[int, int]:
+        del vendor, products, complete, lease, enrichment
         return 0, 0
 
 
@@ -610,6 +620,13 @@ def run_vendor(
     # vendor snapshot so a forgotten category field cannot publish only CPUs
     # and silently omit the other configured catalogues.
     category_value = str(requested_category or "all")
+    if not dry_run and not validate_only and category_value != "all":
+        return ScraperResult(
+            vendor=config.key,
+            status="failed",
+            validation="failed",
+            errors=[{"kind": "PartialSnapshotRejected", "message": "Persisted runs must use category=all"}],
+        ).finish()
     if category_value == "all":
         categories = list(config.category_urls)
     elif category_value in config.category_urls:
@@ -683,7 +700,7 @@ def run_vendor(
                     category_products.update({item.source_id: item for item in page_products})
                     new_count = len(category_products) - before
                     if page == 1 and not page_products:
-                        raise RuntimeError(f"listing API returned no products on the first page for {category}")
+                        raise BorkedVendorError(f"vendor returned zero product links for {category}")
                     if total_records is not None and len(category_products) >= total_records:
                         break
                     if not page_products or new_count == 0:
@@ -744,12 +761,32 @@ def run_vendor(
             validate_listing_response(last_html, products, config, last_response, pages_fetched=category_pages, pagination_exhausted=True)
             all_products.update(category_products)
 
+        empty_categories: list[str] = []
         for category in categories:
-            fetch_category(category)
+            try:
+                fetch_category(category)
+            except BorkedVendorError:
+                empty_categories.append(category)
+        if empty_categories:
+            if not all_products:
+                raise BorkedVendorError("vendor returned zero product links")
+            raise RuntimeError(
+                f"zero product links for configured categories: {', '.join(empty_categories)}; preserving the previous snapshot"
+            )
         products = list(all_products.values())
+        malformed = [product for product in products if invalid_product_title(product.name)]
+        if malformed:
+            products = [product for product in products if not invalid_product_title(product.name)]
+            result.records_rejected += len(malformed)
+            if len(products) < config.minimum_products:
+                raise RuntimeError(
+                    f"only {len(products)} valid products remained after rejecting {len(malformed)} malformed titles; preserving the previous snapshot"
+                )
         result.pagination_exhausted = pagination_exhausted
         if used_api_listing:
             if len(products) < config.minimum_products:
+                if not products:
+                    raise BorkedVendorError("vendor returned zero product links")
                 raise RuntimeError(f"only {len(products)} products parsed; minimum is {config.minimum_products}")
             if any(not item.source_id or not item.name or not item.link for item in products):
                 raise RuntimeError("a parsed product is missing a required identity field")
@@ -758,18 +795,34 @@ def run_vendor(
         if validate_only:
             result.status = "succeeded"
             return result.finish()
-        enrichment = enrich_products(products)
-        result.enrichment_status = enrichment.status
+        new_products = target_repository.products_requiring_enrichment(config.key, products)
+        enrichment = (
+            enrich_products(new_products, target_repository.normalization_candidates(new_products))
+            if new_products
+            else EnrichmentResult("not_needed", None, [])
+        )
+        result.enrichment_status = (
+            "invalid"
+            if enrichment.status == "succeeded"
+            and any(not trusted_suggestion(item) for item in enrichment.items)
+            else enrichment.status
+        )
         result.enrichment_model = enrichment.model
         result.enrichment_items = len(enrichment.items)
         try:
-            target_repository.record_enrichment(config.key, enrichment, len(products))
+            target_repository.record_enrichment(config.key, enrichment, len(new_products))
         except Exception as enrichment_error:
             result.errors.append({"kind": type(enrichment_error).__name__, "message": f"enrichment audit write: {enrichment_error}"[:500]})
-        inserted, updated = target_repository.save_run(config.key, products, complete=True, lease=lease)
+        inserted, updated = target_repository.save_run(config.key, products, complete=True, lease=lease, enrichment=enrichment)
         result.status = "succeeded"
         result.items_inserted = inserted
         result.items_updated = updated
+    except BorkedVendorError as error:
+        result.status = "borked"
+        result.validation = "failed"
+        result.errors.append({"kind": type(error).__name__, "message": str(error)[:500]})
+        if not validate_only:
+            target_repository.mark_borked(config.key, lease, str(error))
     except SupersededRunError as error:
         result.status = "failed"
         result.validation = "failed"

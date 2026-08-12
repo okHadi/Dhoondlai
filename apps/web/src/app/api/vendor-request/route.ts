@@ -1,4 +1,4 @@
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4100";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4201";
 
 export async function POST(request: Request) {
   const form = await request.formData();

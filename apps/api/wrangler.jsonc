@@ -14,8 +14,15 @@
   ],
   "vars": {
     "ENVIRONMENT": "local",
-    "DATABASE_MODE": "memory",
+    "DATABASE_MODE": "postgres",
   },
+  "hyperdrive": [
+    {
+      "binding": "DATABASE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgresql://dhoondlai:dhoondlai-local-only@127.0.0.1:5434/dhoondlai"
+    }
+  ],
   "env": {
     "preview": {
       "name": "dhoondlai-api-preview",

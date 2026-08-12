@@ -18,7 +18,7 @@ export function SiteHeader({ mobileTitle, mobileMeta }: { mobileTitle?: string; 
           <Link href="/request-vendor">Request a vendor</Link>
         </nav>
         <details className="mobile-menu">
-          <summary aria-label="Open menu"><span aria-hidden="true">☰</span></summary>
+          <summary aria-label="Open menu"><Icon name="menu" size={24} /></summary>
           <nav aria-label="Mobile navigation">
             <Link href="/products">Browse parts</Link>
             <Link href="/#vendors">Vendors</Link>

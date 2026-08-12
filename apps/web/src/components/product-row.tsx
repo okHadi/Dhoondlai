@@ -24,14 +24,27 @@ export function ProductRow({ product, variant = "feed" }: { product: Product; va
     <span className={`catalog-status catalog-status-${availability}`}><i aria-hidden="true" />{availabilityLabel}</span>
     <div className="catalog-arrow" aria-hidden="true">›</div>
   </article>;
+  const specification = product.category === "graphics-cards"
+    ? product.specs.VRAM ?? product.model
+    : product.category === "processors"
+      ? [product.specs.Cores, product.specs.Threads].filter(Boolean).join(" / ")
+      : product.category === "memory"
+        ? product.specs.Configuration ?? product.specs.Capacity
+        : product.category === "power-supplies"
+          ? product.specs.Rating
+          : null;
+  const range = product.lowestPrice === null || product.highestPrice === null
+    ? null
+    : `${formatPrice(product.lowestPrice, product.currency)} – ${formatPrice(product.highestPrice, product.currency)}`;
   return (
     <article className="product-row">
       <ProductImage product={product} />
       <div className="product-row-main">
         <Link href={`/products/${product.slug}`} className="product-title">{product.title}</Link>
-        <p className="muted">{categoryLabel(product.category)}{product.model ? ` · ${product.model}` : ""}</p>
+        <p className="muted">{specification ? `${specification} · ` : ""}{product.offerCount} {product.offerCount === 1 ? "vendor" : "vendors"}</p>
       </div>
-      <div className="product-row-price"><strong>{formatPrice(product.lowestPrice, product.currency)}</strong><span>{product.offerCount} {product.offerCount === 1 ? "store" : "stores"}</span></div>
+      <div className="product-row-price"><strong>{formatPrice(product.lowestPrice, product.currency)}</strong>{range ? <span>{range}</span> : null}</div>
+      <span className="product-row-chevron" aria-hidden="true">›</span>
     </article>
   );
 }

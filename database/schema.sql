@@ -358,3 +358,124 @@ values ('0006_product_images')
 on conflict (version) do nothing;
 
 commit;
+begin;
+
+alter table scraper_vendors add column if not exists last_failure_kind text;
+alter table scraper_vendors add column if not exists publication_blocked boolean not null default false;
+
+alter table canonical_products add column if not exists canonical_key text;
+update canonical_products set canonical_key = slug where canonical_key is null;
+alter table canonical_products alter column canonical_key set not null;
+create unique index if not exists canonical_products_category_key_idx
+  on canonical_products (category, canonical_key);
+
+create table if not exists vendor_offer_mappings (
+  vendor_key text not null references scraper_vendors(vendor_key),
+  normalized_url text not null,
+  vendor_source_id text not null,
+  canonical_product_id uuid not null references canonical_products(id),
+  original_title text not null,
+  title_fingerprint text not null,
+  normalization_source text not null check (normalization_source in ('gemma', 'deterministic', 'reviewed')),
+  normalization_version text not null,
+  confidence numeric(4, 3),
+  is_active boolean not null default true,
+  last_seen_generation bigint not null default 0,
+  first_seen_at timestamptz not null default now(),
+  last_seen_at timestamptz not null default now(),
+  primary key (vendor_key, vendor_source_id),
+  unique (vendor_key, normalized_url)
+);
+
+create index if not exists vendor_offer_mappings_product_idx
+  on vendor_offer_mappings (canonical_product_id);
+
+create or replace view public_products as
+select
+  o.id, o.vendor_key as vendor, o.title, o.url, o.image_url, o.price, o.currency,
+  o.observed_at, o.availability, o.warranty, o.canonical_product_id, o.is_call_for_price
+from product_offers o
+join scraper_vendors v on v.vendor_key = o.vendor_key
+where o.is_published
+  and v.enabled
+  and not v.publication_blocked
+  and v.last_success_at is not null
+  and v.last_success_at >= now() - make_interval(days => v.stale_after_days);
+
+insert into schema_migrations (version) values ('0007_canonical_mappings_and_borked')
+on conflict (version) do nothing;
+
+commit;
+begin;
+
+alter table vendor_offer_mappings
+  add column if not exists identity_signature text,
+  add column if not exists offer_condition text not null default 'unknown'
+    check (offer_condition in ('new', 'used', 'refurbished', 'open_box', 'unknown'));
+
+alter table product_offers
+  add column if not exists offer_condition text not null default 'unknown'
+    check (offer_condition in ('new', 'used', 'refurbished', 'open_box', 'unknown'));
+
+update product_offers set offer_condition = case
+  when lower(title) ~ '\m(refurbished|renewed)\M' then 'refurbished'
+  when lower(title) ~ '\mopen[ -]?box\M' then 'open_box'
+  when lower(title) ~ '\m(used|old)\M' then 'used'
+  when lower(title) ~ '\m(new|sealed)\M' or lower(title) like '%box pack%' then 'new'
+  else 'unknown'
+end;
+
+update vendor_offer_mappings m
+set offer_condition = o.offer_condition
+from product_offers o
+where o.vendor_key=m.vendor_key and o.source_id=m.vendor_source_id;
+
+drop view if exists public_product_catalog;
+drop view if exists public_products;
+
+create view public_products as
+select
+  o.id, o.vendor_key as vendor, o.title, o.url, o.image_url, o.price, o.currency,
+  o.observed_at, o.availability, o.offer_condition, o.warranty,
+  o.canonical_product_id, o.is_call_for_price
+from product_offers o
+join scraper_vendors v on v.vendor_key = o.vendor_key
+where o.is_published
+  and v.enabled
+  and not v.publication_blocked
+  and v.last_success_at is not null
+  and v.last_success_at >= now() - make_interval(days => v.stale_after_days);
+
+create view public_product_catalog as
+select
+  p.id, p.slug, p.title, p.brand, p.model, p.category, p.description, p.specs,
+  (array_agg(o.image_url order by o.price nulls last, o.observed_at desc, o.vendor)
+    filter (where o.image_url is not null))[1] as image_url,
+  min(o.price) filter (
+    where o.price is not null and not o.is_call_for_price
+      and o.offer_condition in ('new', 'unknown')
+  ) as lowest_price,
+  max(o.price) filter (
+    where o.price is not null and not o.is_call_for_price
+      and o.offer_condition in ('new', 'unknown')
+  ) as highest_price,
+  'PKR'::char(3) as currency,
+  count(o.id)::integer as offer_count,
+  case
+    when bool_or(o.availability = 'in_stock') filter (where o.offer_condition in ('new', 'unknown')) then 'in_stock'
+    when bool_or(o.availability = 'low_stock') filter (where o.offer_condition in ('new', 'unknown')) then 'low_stock'
+    when bool_or(o.availability = 'backorder') filter (where o.offer_condition in ('new', 'unknown')) then 'backorder'
+    when bool_or(o.availability = 'out_of_stock') filter (where o.offer_condition in ('new', 'unknown')) then 'out_of_stock'
+    when bool_or(o.availability = 'call_for_price') filter (where o.offer_condition in ('new', 'unknown')) then 'call_for_price'
+    else 'unknown'
+  end as availability,
+  max(o.observed_at) as observed_at
+from canonical_products p
+join public_products o on o.canonical_product_id = p.id
+where not p.is_used
+group by p.id;
+
+insert into schema_migrations (version) values ('0008_offer_identity_and_condition')
+on conflict (version) do nothing;
+
+commit;

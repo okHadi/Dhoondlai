@@ -5,6 +5,8 @@
   "scripts": {
     "build": "bash scripts/package.sh",
     "lint": "PYTHONPATH=src python3 -m compileall -q src",
+    "normalize:catalog": "PYTHONPATH=src .venv/bin/python src/normalization_backfill.py --category all --until-done",
+    "normalize:check": "PYTHONPATH=src .venv/bin/python src/normalization_backfill.py --check",
     "osls:print": "osls print",
     "package": "bash scripts/package.sh",
     "smoke": "PYTHONPATH=src python3 -m scraper_runner --vendor all --dry-run",

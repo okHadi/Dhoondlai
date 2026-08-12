@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { productConfig } from "@dhoondlai/product-config";
-import { fallbackProducts, getHome, getProducts } from "../lib/catalog";
+import { getHome, getProducts } from "../lib/catalog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const home = await getHome();
   const catalogue = await getProducts({ page: 1, limit: 100, sort: "newest" });
-  const products = catalogue.items.length ? catalogue.items : (home.latest.length ? home.latest : fallbackProducts);
+  const products = catalogue.items.length ? catalogue.items : home.latest;
   const generatedAt = new Date();
   const staticPages = ["", "/products", "/request-vendor", "/about", "/methodology", "/privacy", "/terms"];
   const categoryPages = home.categories.map((category) => `/categories/${category.key}`);

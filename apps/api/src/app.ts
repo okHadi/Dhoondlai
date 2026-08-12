@@ -17,7 +17,7 @@ app.use(
   cors({
     origin: (origin, context) => {
       const configured = context.env.PUBLIC_WEB_ORIGIN?.split(",").map((value: string) => value.trim()).filter(Boolean) ?? [];
-      const allowed = [...configured, "https://dhoondlai.com", "https://www.dhoondlai.com", "http://localhost:3100"];
+      const allowed = [...configured, "https://dhoondlai.com", "https://www.dhoondlai.com", "http://localhost:3200"];
       return !origin || allowed.includes(origin) ? origin : undefined;
     },
     allowMethods: ["GET", "POST", "OPTIONS"],

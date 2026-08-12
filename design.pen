@@ -12769,6 +12769,1194 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "bRTq8",
+      "x": 5960,
+      "y": 0,
+      "name": "Request Vendor Desktop",
+      "clip": true,
+      "width": 1280,
+      "fill": "$bg",
+      "layout": "vertical",
+      "padding": [
+        0,
+        0,
+        24,
+        0
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "MnavC",
+          "name": "RV Header",
+          "width": "fill_container",
+          "height": 64,
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "padding": [
+            0,
+            48
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HRne9",
+              "name": "RV H Left",
+              "gap": 40,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oQ4L2",
+                  "name": "RV Brand Lockup",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wSkBV",
+                      "name": "RV Brand Mark",
+                      "width": 22,
+                      "height": 22,
+                      "fill": "$accent",
+                      "cornerRadius": 4,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "i1a2uw",
+                          "x": 5,
+                          "y": 5,
+                          "name": "RV Mark Icon",
+                          "width": 12,
+                          "height": 12,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "H80xPl",
+                      "name": "RV Brand",
+                      "fill": "$ink",
+                      "content": "Dhoondlai",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 19,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EOTGP",
+                  "name": "RV Nav",
+                  "gap": 24,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LANzd",
+                      "name": "RV Nav Parts",
+                      "fill": "$text-secondary",
+                      "content": "Browse parts",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YA19K",
+                      "name": "RV Nav Vendors",
+                      "fill": "$text-secondary",
+                      "content": "Vendors",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Zctuo",
+                      "name": "RV Nav Request",
+                      "fill": "$ink",
+                      "content": "Request a vendor",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "A8JzE",
+          "name": "RV Content",
+          "width": "fill_container",
+          "gap": 64,
+          "padding": 48,
+          "children": [
+            {
+              "type": "frame",
+              "id": "xKthX",
+              "name": "RV Left",
+              "width": 460,
+              "layout": "vertical",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fRlR3",
+                  "name": "RV Title",
+                  "fill": "$ink",
+                  "content": "Request a vendor",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 28,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "text",
+                  "id": "JDZU7",
+                  "name": "RV Sub",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Know a PC store missing from Dhoondlai? Send the details and we'll set up price tracking.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "jdkUf",
+                  "name": "RV Steps",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z8aTzw",
+                      "name": "RV Step 01",
+                      "width": "fill_container",
+                      "height": 40,
+                      "stroke": "#EEEEEA",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gH825",
+                          "name": "RV Step Num 01",
+                          "fill": "$accent",
+                          "content": "01",
+                          "fontFamily": "$font-data",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "J1Kkx7",
+                          "name": "RV Step Label 01",
+                          "fill": "$ink",
+                          "content": "Submit store details",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tbvPZ",
+                      "name": "RV Step 02",
+                      "width": "fill_container",
+                      "height": 40,
+                      "stroke": "#EEEEEA",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "H0uRSU",
+                          "name": "RV Step Num 02",
+                          "fill": "$accent",
+                          "content": "02",
+                          "fontFamily": "$font-data",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FnqQ4",
+                          "name": "RV Step Label 02",
+                          "fill": "$ink",
+                          "content": "We review the site",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k74uar",
+                      "name": "RV Step 03",
+                      "width": "fill_container",
+                      "height": 40,
+                      "stroke": "#EEEEEA",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qJHvd",
+                          "name": "RV Step Num 03",
+                          "fill": "$accent",
+                          "content": "03",
+                          "fontFamily": "$font-data",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Mrpqc",
+                          "name": "RV Step Label 03",
+                          "fill": "$ink",
+                          "content": "Scraper goes live",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D6quC",
+                      "name": "RV Step 04",
+                      "width": "fill_container",
+                      "height": 40,
+                      "stroke": "#EEEEEA",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cpjc7",
+                          "name": "RV Step Num 04",
+                          "fill": "$accent",
+                          "content": "04",
+                          "fontFamily": "$font-data",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "G7Ly3g",
+                          "name": "RV Step Label 04",
+                          "fill": "$ink",
+                          "content": "Prices appear",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eGoKT",
+              "name": "RV Form",
+              "width": 560,
+              "fill": "$surface",
+              "cornerRadius": 6,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "w497n",
+                  "name": "F Vendor Name",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ljbsu",
+                      "name": "L Vendor Name",
+                      "fill": "$text-muted",
+                      "content": "VENDOR NAME",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GWh18",
+                      "name": "I Vendor Name",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IMyYs",
+                          "name": "P Vendor Name",
+                          "fill": "$text-muted",
+                          "content": "Store name",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HH8Jg",
+                  "name": "F Website",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ud5rX",
+                      "name": "L Website",
+                      "fill": "$text-muted",
+                      "content": "WEBSITE",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YuWYu",
+                      "name": "I Website",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LFUCj",
+                          "name": "P Website",
+                          "fill": "$text-muted",
+                          "content": "https://www.example.com",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jwozv",
+                  "name": "F City",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yqKf0",
+                      "name": "L City",
+                      "fill": "$text-muted",
+                      "content": "CITY",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "psAfl",
+                      "name": "I City",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Q9ghwB",
+                          "name": "P City",
+                          "fill": "$text-muted",
+                          "content": "City",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kr4J9",
+                          "name": "S City Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "icon",
+                          "id": "BnRGE",
+                          "name": "S City Chevron",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kQ54O",
+                  "name": "F Email",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kkiYZ",
+                      "name": "L Email",
+                      "fill": "$text-muted",
+                      "content": "CONTACT EMAIL (OPTIONAL)",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JmU6q",
+                      "name": "I Email",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iBdmo",
+                          "name": "P Email",
+                          "fill": "$text-muted",
+                          "content": "you@example.com",
+                          "fontFamily": "$font-data",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Y3pNP",
+                  "name": "F Notes",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c9cl5",
+                      "name": "L Notes",
+                      "fill": "$text-muted",
+                      "content": "NOTES (OPTIONAL)",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E5tVwn",
+                      "name": "I Notes",
+                      "width": "fill_container",
+                      "height": 96,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NsWyJ",
+                          "name": "P Notes",
+                          "fill": "$text-muted",
+                          "content": "Anything else we should know?",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HC16A",
+                  "name": "RV Submit Row",
+                  "width": "fill_container",
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OwejD",
+                      "name": "RV Submit Button",
+                      "height": 44,
+                      "fill": "$accent",
+                      "cornerRadius": 6,
+                      "padding": [
+                        0,
+                        26
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YVyQc",
+                          "name": "RV Submit Label",
+                          "fill": "#FFFFFF",
+                          "content": "Submit request",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "m9gv4",
+                      "name": "RV Submit Note",
+                      "fill": "$text-muted",
+                      "content": "Reviewed within a week",
+                      "fontFamily": "$font-data",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "yBJF6",
+      "x": 7320,
+      "y": 0,
+      "name": "Request Vendor Mobile",
+      "clip": true,
+      "width": 390,
+      "fill": "$bg",
+      "layout": "vertical",
+      "padding": [
+        0,
+        0,
+        28,
+        0
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "JXmZh",
+          "name": "MRV Header",
+          "width": "fill_container",
+          "height": 56,
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "gap": 12,
+          "padding": [
+            0,
+            20
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "y7KCBj",
+              "name": "MRV Back",
+              "width": 32,
+              "height": 32,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "bavig",
+                  "x": 6,
+                  "y": 6,
+                  "name": "MRV Back Icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "arrow-left",
+                  "library": "lucide",
+                  "fill": "$ink"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "GMo3U",
+              "name": "MRV Title",
+              "fill": "$ink",
+              "content": "Request a vendor",
+              "fontFamily": "$font-heading",
+              "fontSize": 17,
+              "fontWeight": "650"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "LmzV2",
+          "name": "MRV Body",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "HydUl",
+              "name": "MRV Sub",
+              "fill": "$text-secondary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Know a PC store missing from Dhoondlai? Send the details and we'll set up price tracking.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "z1kzkQ",
+              "name": "MRV Form",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 6,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dCi3F",
+                  "name": "MF Vendor Name",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "PqhDs",
+                      "name": "ML Vendor Name",
+                      "fill": "$text-muted",
+                      "content": "VENDOR NAME",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oIDnj",
+                      "name": "MI Vendor Name",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FNHWC",
+                          "name": "MP Vendor Name",
+                          "fill": "$text-muted",
+                          "content": "Store name",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KJZsM",
+                  "name": "MF Website",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EmJ06",
+                      "name": "ML Website",
+                      "fill": "$text-muted",
+                      "content": "WEBSITE",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ju9Yc",
+                      "name": "MI Website",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "n5xjn",
+                          "name": "MP Website",
+                          "fill": "$text-muted",
+                          "content": "https://www.example.com",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hWd0C",
+                  "name": "MF City",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XXXQX",
+                      "name": "ML City",
+                      "fill": "$text-muted",
+                      "content": "CITY",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "njpbp",
+                      "name": "MI City",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YyMyD",
+                          "name": "MP City",
+                          "fill": "$text-muted",
+                          "content": "City",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KkaI3",
+                          "name": "MS City Spacer",
+                          "width": "fill_container",
+                          "height": 4
+                        },
+                        {
+                          "type": "icon",
+                          "id": "pqS9Y",
+                          "name": "MS City Chevron",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PWlzM",
+                  "name": "MF Email",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Encpn",
+                      "name": "ML Email",
+                      "fill": "$text-muted",
+                      "content": "CONTACT EMAIL (OPTIONAL)",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eTRNu",
+                      "name": "MI Email",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RaVEV",
+                          "name": "MP Email",
+                          "fill": "$text-muted",
+                          "content": "you@example.com",
+                          "fontFamily": "$font-data",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yGmOr",
+                  "name": "MF Notes",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yjq2G",
+                      "name": "ML Notes",
+                      "fill": "$text-muted",
+                      "content": "NOTES (OPTIONAL)",
+                      "fontFamily": "$font-data",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KVeM6",
+                      "name": "MI Notes",
+                      "width": "fill_container",
+                      "height": 84,
+                      "fill": "$bg",
+                      "cornerRadius": 4,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FBsn6",
+                          "name": "MP Notes",
+                          "fill": "$text-muted",
+                          "content": "Anything else we should know?",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fYPhD",
+                  "name": "MRV Submit",
+                  "width": "fill_container",
+                  "height": 46,
+                  "fill": "$accent",
+                  "cornerRadius": 6,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SO7Yx",
+                      "name": "MRV Submit Label",
+                      "fill": "#FFFFFF",
+                      "content": "Submit request",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "eLUkA",
+              "name": "MRV Submit Note",
+              "fill": "$text-muted",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Reviewed within a week",
+              "textAlign": "center",
+              "fontFamily": "$font-data",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "PdVh1",
+              "name": "MRV Steps",
+              "width": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bSDhj",
+                  "name": "MRV Step 01",
+                  "width": "fill_container",
+                  "height": 34,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "wtgNC",
+                      "name": "MRV Step Num 01",
+                      "fill": "$accent",
+                      "content": "01",
+                      "fontFamily": "$font-data",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ABNkB",
+                      "name": "MRV Step Label 01",
+                      "fill": "$ink",
+                      "content": "Submit store details",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TlLAE",
+                  "name": "MRV Step 02",
+                  "width": "fill_container",
+                  "height": 34,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "coK9M",
+                      "name": "MRV Step Num 02",
+                      "fill": "$accent",
+                      "content": "02",
+                      "fontFamily": "$font-data",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Cm9H5",
+                      "name": "MRV Step Label 02",
+                      "fill": "$ink",
+                      "content": "We review the site",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CAKk5",
+                  "name": "MRV Step 03",
+                  "width": "fill_container",
+                  "height": 34,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "CkCsN",
+                      "name": "MRV Step Num 03",
+                      "fill": "$accent",
+                      "content": "03",
+                      "fontFamily": "$font-data",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fGDoP",
+                      "name": "MRV Step Label 03",
+                      "fill": "$ink",
+                      "content": "Scraper goes live",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zrUrg",
+                  "name": "MRV Step 04",
+                  "width": "fill_container",
+                  "height": 34,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UAybl",
+                      "name": "MRV Step Num 04",
+                      "fill": "$accent",
+                      "content": "04",
+                      "fontFamily": "$font-data",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "R80U04",
+                      "name": "MRV Step Label 04",
+                      "fill": "$ink",
+                      "content": "Prices appear",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "variables": {

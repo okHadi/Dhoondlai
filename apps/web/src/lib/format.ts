@@ -1,6 +1,7 @@
 export function formatPrice(value: number | null, currency = "PKR") {
   if (value === null) return "Call for price";
-  return new Intl.NumberFormat("en-PK", { style: "currency", currency, maximumFractionDigits: 0 }).format(value).replace("PKR", "PKR ");
+  const amount = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(value);
+  return currency === "PKR" ? `Rs ${amount}` : `${currency} ${amount}`;
 }
 
 export function formatRelativeDate(value: string | null) {

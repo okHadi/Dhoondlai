@@ -7,7 +7,7 @@ import { DuplicateVendorRequestError } from "../../integrations/database/catalog
 function allowedOrigin(origin: string | undefined, env: Env): boolean {
   if (!origin) return true;
   const configured = env.PUBLIC_WEB_ORIGIN?.split(",").map((value) => value.trim()).filter(Boolean) ?? [];
-  return [...configured, "https://dhoondlai.com", "https://www.dhoondlai.com", "http://localhost:3100"].includes(origin);
+  return [...configured, "https://dhoondlai.com", "https://www.dhoondlai.com", "http://localhost:3200"].includes(origin);
 }
 
 export async function createVendorRequest(context: Context<{ Bindings: Env; Variables: Variables }>) {

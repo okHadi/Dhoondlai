@@ -1,6 +1,8 @@
 name: Scrapers
 
 on:
+  schedule:
+    - cron: "0 16 * * *"
   workflow_dispatch:
     inputs:
       vendor:
@@ -8,13 +10,23 @@ on:
         required: true
         default: techmatched
         type: choice
-        options: [junaidtech, rbtechngames, techmatched, walistech, buyerspk, connect2aryans, all]
+        options:
+          [
+            junaidtech,
+            rbtechngames,
+            techmatched,
+            walistech,
+            buyerspk,
+            connect2aryans,
+            all,
+          ]
       category:
         description: Category to scrape
         required: true
-        default: processors
+        default: all
         type: choice
-        options: [all, processors, graphics-cards, motherboards, memory, storage]
+        options:
+          [all, processors, graphics-cards, motherboards, memory, storage]
       deploy:
         description: Deploy the selected function before invoking it
         required: true
@@ -23,6 +35,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   scrape:
@@ -40,8 +53,36 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: pnpm install --frozen-lockfile
+      - name: Install scraper checks
+        run: |
+          python -m venv services/scrapers/.venv
+          services/scrapers/.venv/bin/python -m pip install --disable-pip-version-check -r services/scrapers/requirements.txt
       - run: pnpm --filter @dhoondlai/scrapers smoke
+      - name: Verify database and Lambda environment
+        env:
+          SELECTED_VENDOR: ${{ inputs.vendor || 'all' }}
+        run: |
+          set -euo pipefail
+          vendors=(junaidtech rbtechngames techmatched walistech buyerspk connect2aryans)
+          if [ "$SELECTED_VENDOR" != "all" ]; then vendors=("$SELECTED_VENDOR"); fi
+          database_url=""
+          for vendor in "${vendors[@]}"; do
+            function_name="dhoondlai-scrapers-production-${vendor}"
+            config_json="$(aws lambda get-function-configuration --function-name "$function_name")"
+            current_database_url="$(jq -er '.Environment.Variables.DATABASE_URL | select(length > 0)' <<<"$config_json")"
+            jq -e '.Environment.Variables.GEMINI_API_KEY | length > 0' <<<"$config_json" >/dev/null
+            echo "::add-mask::${current_database_url}"
+            if [ -z "$database_url" ]; then
+              database_url="$current_database_url"
+            else
+              test "$database_url" = "$current_database_url"
+            fi
+          done
+          DATABASE_URL="$database_url" pnpm scraper:normalize:check
       - name: Deploy selected vendor
         if: ${{ inputs.deploy }}
         working-directory: services/scrapers
@@ -62,20 +103,51 @@ jobs:
             aws lambda wait function-updated-v2 --function-name "$function_name"
           done
       - name: Invoke selected vendor
+        id: invoke
         env:
-          SELECTED_VENDOR: ${{ inputs.vendor }}
-          SELECTED_CATEGORY: ${{ inputs.category }}
+          SELECTED_VENDOR: ${{ inputs.vendor || 'all' }}
+          SELECTED_CATEGORY: ${{ inputs.category || 'all' }}
         run: |
           set -euo pipefail
           vendors=(junaidtech rbtechngames techmatched walistech buyerspk connect2aryans)
           if [ "$SELECTED_VENDOR" != "all" ]; then vendors=("$SELECTED_VENDOR"); fi
+          failed_vendors=()
           for vendor in "${vendors[@]}"; do
-            function_name="dhoondlai-scrapers-production-${vendor}"
-            config_json="$(aws lambda get-function-configuration --function-name "$function_name")"
-            jq -e '.Runtime == "python3.12" and (.Architectures | index("arm64")) and .Timeout >= 300 and (.Handler | endswith(".handler.run"))' <<<"$config_json" >/dev/null
-            invoke_metadata="$(aws lambda invoke --function-name "$function_name" --invocation-type RequestResponse \
-              --payload "$(jq -cn --arg category "$SELECTED_CATEGORY" '{category:$category, invocation_source:"github_actions"}')" \
-              "/tmp/${vendor}.json")"
-            jq -e '(.FunctionError // null) == null' <<<"$invoke_metadata" >/dev/null
-            jq -e '.status == "succeeded" and (.items_scraped > 0)' "/tmp/${vendor}.json"
+            if (
+              set -euo pipefail
+              function_name="dhoondlai-scrapers-production-${vendor}"
+              config_json="$(aws lambda get-function-configuration --function-name "$function_name")"
+              jq -e '.Runtime == "python3.12" and (.Architectures | index("arm64")) and .Timeout >= 300 and (.Handler | endswith(".handler.run"))' <<<"$config_json" >/dev/null
+              invoke_metadata="$(aws lambda invoke --function-name "$function_name" --invocation-type RequestResponse \
+                --payload "$(jq -cn --arg category "$SELECTED_CATEGORY" '{category:$category, invocation_source:"github_actions"}')" \
+                "/tmp/${vendor}.json")"
+              jq -e '(.FunctionError // null) == null' <<<"$invoke_metadata" >/dev/null
+              jq -e '.status == "succeeded" and (.items_scraped > 0) and (.enrichment_status == "succeeded" or .enrichment_status == "not_needed")' "/tmp/${vendor}.json"
+            ); then
+              echo "${vendor}: succeeded"
+            else
+              failed_vendors+=("$vendor")
+            fi
+          done
+          failed_csv="$(IFS=,; echo "${failed_vendors[*]}")"
+          echo "failed_vendors=${failed_csv}" >> "$GITHUB_OUTPUT"
+          test "${#failed_vendors[@]}" -eq 0
+      - name: Open or update scraper failure issue
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED_VENDORS: ${{ steps.invoke.outputs.failed_vendors || inputs.vendor || 'all' }}
+          SELECTED_CATEGORY: ${{ inputs.category || 'all' }}
+        run: |
+          set -euo pipefail
+          IFS=',' read -ra vendors <<< "$FAILED_VENDORS"
+          for vendor in "${vendors[@]}"; do
+            title="Scraper failure: ${vendor} (${SELECTED_CATEGORY})"
+            body="The scraper workflow failed for **${vendor}** and category **${SELECTED_CATEGORY}**.\n\nRun: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            issue_number="$(gh issue list --state open --search "${title} in:title" --json number,title --jq ".[] | select(.title == \"${title}\") | .number" | head -n 1)"
+            if [ -n "$issue_number" ]; then
+              gh issue comment "$issue_number" --body "$body"
+            else
+              gh issue create --title "$title" --body "$body"
+            fi
           done

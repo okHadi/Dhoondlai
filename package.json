@@ -31,6 +31,8 @@
     "scraper:live:validate": "pnpm --filter @dhoondlai/scrapers validate:live",
     "scraper:live:validate:graphics": "pnpm --filter @dhoondlai/scrapers validate:live:graphics",
     "scraper:live:validate:all": "pnpm --filter @dhoondlai/scrapers validate:live:all",
+    "scraper:normalize": "pnpm --filter @dhoondlai/scrapers normalize:catalog",
+    "scraper:normalize:check": "pnpm --filter @dhoondlai/scrapers normalize:check",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {

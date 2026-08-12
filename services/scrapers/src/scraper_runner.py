@@ -22,8 +22,11 @@ def main() -> None:
     args = parser.parse_args()
     vendors = VENDORS if args.vendor == "all" else [args.vendor]
     event = {"category": args.category, "dry_run": args.dry_run, "validate_only": args.validate_only}
-    results = [handler_for(vendor)(event, {}) for vendor in vendors]
-    print(json.dumps(results[0] if len(results) == 1 else results, indent=2, sort_keys=True))
+    results = []
+    for vendor in vendors:
+        result = handler_for(vendor)(event, {})
+        results.append(result)
+        print(json.dumps(result, sort_keys=True), flush=True)
     if any(result["status"] != "succeeded" for result in results) and not args.allow_failures:
         raise SystemExit(1)
 

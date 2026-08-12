@@ -36,11 +36,12 @@ local acceptance surface for now.
 - Cloudflare Workers Free is the intended runtime for the web and CRUD API.
   Scrapers run on AWS Lambda, one function boundary per vendor.
 - Neon is the production Postgres provider. The API uses an edge-compatible
-  Neon adapter when `DATABASE_URL` is configured and a deterministic in-memory
-  repository for local Worker development. `database/migrations` is the
+  Neon adapter when `DATABASE_URL` is configured. Local Wrangler reads the
+  Postgres container through its local Hyperdrive binding; direct Worker TCP
+  access is not used. A deterministic in-memory repository remains available
+  only when `DATABASE_MODE=memory` is explicit. `database/migrations` is the
   canonical SQL history; local Postgres runs its generated first-boot snapshot
-  and the migration runner for existing volumes. Do not pretend a Worker can
-  open a normal TCP connection to local Postgres.
+  and the migration runner for existing volumes.
 - Axiom export is optional and best-effort. Logs contain bounded operational
   metadata only: never tokens, request bodies, scraper content, user text, or
   credentials.
@@ -82,7 +83,7 @@ scraper:artifact` also imports the generated Lambda artifact locally.
   migrations to an existing volume; Compose init scripts alone do not do that.
 - `pnpm db:schema:generate` regenerates the first-boot snapshot from the
   migration history.
-- `pnpm dev` starts web on `3100` and API on `4100`.
+- `pnpm dev` starts web on `3200` and API on `4201`.
 - `pnpm local` starts Postgres and then the three development watchers.
 - `pnpm lint`, `pnpm typecheck`, and `pnpm build` validate the workspace.
 
